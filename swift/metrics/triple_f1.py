@@ -1,12 +1,29 @@
 from typing import Dict, List, Optional, Sequence
 import numpy as np
 from transformers.trainer_utils import EvalPrediction
-from swift.utils import Serializer
+try:
+    from swift.utils import Serializer
+except Exception:
+    class Serializer:  # type: ignore[no-redef]
 
-from .base import EvalMetrics
+        @staticmethod
+        def from_tensor(tensor):
+            return str(tensor)
+
+try:
+    from .base import EvalMetrics
+except Exception:
+    class EvalMetrics:  # type: ignore[no-redef]
+
+        def __init__(self, args=None, trainer=None):
+            self.args = args
+            self.trainer = trainer
 
 
 END_OF_TEXT = "<|endoftext|>"
+ANSWER_OPEN = "<answer>"
+ANSWER_CLOSE = "</answer>"
+THINK_CLOSE = "</think>"
 
 
 def _clean_text(text: Optional[str]) -> str:
@@ -15,9 +32,23 @@ def _clean_text(text: Optional[str]) -> str:
     return str(text).split(END_OF_TEXT)[0].strip()
 
 
+def extract_answer_text(text: Optional[str]) -> str:
+    text = _clean_text(text)
+    start = text.rfind(ANSWER_OPEN)
+    end = text.rfind(ANSWER_CLOSE)
+    if start != -1 and end != -1 and end > start:
+        return text[start + len(ANSWER_OPEN):end].strip()
+
+    think_end = text.rfind(THINK_CLOSE)
+    if think_end != -1:
+        return text[think_end + len(THINK_CLOSE):].strip()
+
+    return text
+
+
 def text2rte(text: Optional[str]):
     final_ner, final_re, final_rte = [], [], []
-    text = _clean_text(text)
+    text = extract_answer_text(text)
     for re_item in text.split("$$"):
         re_item = re_item.strip()
         if re_item:

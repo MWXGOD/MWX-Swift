@@ -1,12 +1,12 @@
 CUDA_VISIBLE_DEVICES=0 python -m swift.cli.sft \
     --model /root/autodl-tmp/model/Qwen2-Audio-7B \
     --output_dir /root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2-Audio-7B \
-    --dataset "/root/autodl-fs/data/SRTE_data/CSRTE/selection_v2/sft/train_with_relations.jsonl" \
+    --dataset "/root/autodl-fs/data/SRTE_data/CSRTE/train_sft.jsonl" \
     --val_dataset "/root/autodl-fs/data/SRTE_data/CSRTE/dev_with_relations.jsonl" \
     --tuner_type lora \
     --torch_dtype bfloat16 \
-    --num_train_epochs 2 \
-    --per_device_train_batch_size 1 \
+    --num_train_epochs 10 \
+    --per_device_train_batch_size 2 \
     --per_device_eval_batch_size 4 \
     --learning_rate 2e-4 \
     --lora_rank 8 \
@@ -14,9 +14,9 @@ CUDA_VISIBLE_DEVICES=0 python -m swift.cli.sft \
     --target_modules all-linear \
     --gradient_accumulation_steps 16 \
     --eval_strategy steps \
-    --eval_steps 500 \
+    --eval_steps 1000 \
     --save_strategy steps \
-    --save_steps 500 \
+    --save_steps 1000 \
     --save_total_limit 2 \
     --predict_with_generate true \
     --max_new_tokens 128 \

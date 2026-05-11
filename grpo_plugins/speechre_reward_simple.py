@@ -1,6 +1,8 @@
+import json
 import re
 import sys
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
@@ -26,11 +28,17 @@ PRINT_EVERY = 10
 MAX_PRINT_GROUPS = 2
 NONE_TOKEN = "none"
 END_OF_TEXT = "<|endoftext|>"
+THINK_OPEN = "<think>"
+THINK_CLOSE = "</think>"
+ANSWER_OPEN = "<answer>"
+ANSWER_CLOSE = "</answer>"
 
 WEIGHT_FORMAT = 0.10
-WEIGHT_TRIPLE_F1 = 0.70
+WEIGHT_TRIPLE_F1 = 0.45
 WEIGHT_ENTITY_F1 = 0.10
 WEIGHT_RELATION_F1 = 0.10
+WEIGHT_PRONUNCIATION = 0.10
+WEIGHT_PAUSE = 0.15
 
 
 @dataclass(frozen=True)
@@ -45,6 +53,16 @@ class ParsedTriplets:
     relations: frozenset[str]
     segment_count: int
     valid_segment_count: int
+
+
+@dataclass(frozen=True)
+class ParsedCot:
+    raw_text: str
+    payload: Mapping[str, Any]
+    has_think_tags: bool
+    is_valid_json: bool
+    pronunciation: str
+    pause: str
 
 
 def _normalize_text(text: Optional[str]) -> str:
@@ -75,8 +93,99 @@ def _clean_text(text: Optional[str]) -> str:
     return cleaned
 
 
+def extract_answer_text(text: Optional[str]) -> str:
+    cleaned = _clean_text(text)
+    start = cleaned.rfind(ANSWER_OPEN)
+    end = cleaned.rfind(ANSWER_CLOSE)
+    if start != -1 and end != -1 and end > start:
+        return cleaned[start + len(ANSWER_OPEN):end].strip()
+
+    think_end = cleaned.rfind(THINK_CLOSE)
+    if think_end != -1:
+        return cleaned[think_end + len(THINK_CLOSE):].strip()
+
+    return cleaned
+
+
+def extract_think_text(text: Optional[str]) -> Tuple[str, bool]:
+    cleaned = _clean_text(text)
+    start = cleaned.find(THINK_OPEN)
+    end = cleaned.find(THINK_CLOSE, start + len(THINK_OPEN)) if start != -1 else -1
+    if start != -1 and end != -1 and end > start:
+        return cleaned[start + len(THINK_OPEN):end].strip(), True
+    end = cleaned.find(THINK_CLOSE)
+    if end != -1:
+        return cleaned[:end].strip(), True
+    return "", False
+
+
+def _json_loads_relaxed(text: str) -> Tuple[Mapping[str, Any], bool]:
+    if not text:
+        return {}, False
+    try:
+        obj = json.loads(text)
+        return (obj, True) if isinstance(obj, Mapping) else ({}, False)
+    except Exception:
+        return {}, False
+
+
+def parse_cot(text: Optional[str]) -> ParsedCot:
+    think_text, has_tags = extract_think_text(text)
+    payload, is_valid = _json_loads_relaxed(think_text)
+    pronunciation = payload.get("pronunciation", "") if isinstance(payload, Mapping) else ""
+    pause = payload.get("pause", "") if isinstance(payload, Mapping) else ""
+    return ParsedCot(
+        raw_text=think_text,
+        payload=payload,
+        has_think_tags=has_tags,
+        is_valid_json=is_valid,
+        pronunciation="" if pronunciation is None else str(pronunciation),
+        pause="" if pause is None else str(pause),
+    )
+
+
+def sequence_similarity(pred: str, gold: str) -> float:
+    pred_norm = _normalize_text(pred)
+    gold_norm = _normalize_text(gold)
+    if not pred_norm and not gold_norm:
+        return 1.0
+    if not pred_norm or not gold_norm:
+        return 0.0
+    return float(SequenceMatcher(None, pred_norm, gold_norm).ratio())
+
+
+def _pause_signature(text: str) -> Tuple[str, Tuple[int, ...]]:
+    tokens = re.split(r"(<pause>)", text, flags=re.IGNORECASE)
+    words: List[str] = []
+    pause_positions: List[int] = []
+    for token in tokens:
+        token = token.strip()
+        if not token:
+            continue
+        if token.lower() == "<pause>":
+            pause_positions.append(len(words))
+            continue
+        words.extend(piece for piece in re.split(r"\s+", _normalize_text(token)) if piece)
+    return " ".join(words), tuple(pause_positions)
+
+
+def pause_reward(pred_pause: str, gold_pause: str) -> float:
+    pred_base, pred_positions = _pause_signature(pred_pause)
+    gold_base, gold_positions = _pause_signature(gold_pause)
+    text_score = sequence_similarity(pred_base, gold_base)
+    position_score = _safe_f1(pred_positions, gold_positions)
+    return 0.5 * text_score + 0.5 * position_score
+
+
+def cot_reward(pred: ParsedCot, gold: ParsedCot) -> Tuple[float, float, float]:
+    pronunciation = sequence_similarity(pred.pronunciation, gold.pronunciation)
+    pause = pause_reward(pred.pause, gold.pause)
+    format_score = 1.0 if pred.has_think_tags and pred.is_valid_json else 0.0
+    return float(pronunciation), float(pause), float(format_score)
+
+
 def parse_triplets(text: Optional[str]) -> ParsedTriplets:
-    cleaned_text = _clean_text(text)
+    cleaned_text = extract_answer_text(text)
     normalized_cleaned = _normalize_text(cleaned_text)
 
     if normalized_cleaned == NONE_TOKEN:
@@ -152,6 +261,8 @@ def parse_triplets(text: Optional[str]) -> ParsedTriplets:
 def format_reward(pred: ParsedTriplets, gold: ParsedTriplets) -> float:
     if gold.is_none_output:
         return 1.0 if pred.is_none_output else 0.0
+    if gold.segment_count == 0:
+        return 1.0 if pred.segment_count == 0 else 0.0
     if pred.is_none_output or pred.segment_count == 0:
         return 0.0
 
@@ -168,26 +279,38 @@ def format_reward(pred: ParsedTriplets, gold: ParsedTriplets) -> float:
 def explain_simple_reward_case(completion: str, solution: str) -> Dict[str, Any]:
     pred = parse_triplets(completion)
     gold = parse_triplets(solution)
+    pred_cot = parse_cot(completion)
+    gold_cot = parse_cot(solution)
 
     triple_f1 = _safe_f1(pred.unique_triplets, gold.unique_triplets)
     entity_f1 = _safe_f1(pred.entities, gold.entities)
     relation_f1 = _safe_f1(pred.relations, gold.relations)
-    fmt = format_reward(pred, gold)
+    cot_pronunciation, cot_pause, cot_format = cot_reward(pred_cot, gold_cot)
+    answer_format = format_reward(pred, gold)
+    fmt = 0.5 * answer_format + 0.5 * cot_format
 
     total_reward = (
         WEIGHT_FORMAT * fmt
         + WEIGHT_TRIPLE_F1 * triple_f1
         + WEIGHT_ENTITY_F1 * entity_f1
         + WEIGHT_RELATION_F1 * relation_f1
+        + WEIGHT_PRONUNCIATION * cot_pronunciation
+        + WEIGHT_PAUSE * cot_pause
     )
 
     return {
         "prediction": pred,
         "gold": gold,
+        "prediction_cot": pred_cot,
+        "gold_cot": gold_cot,
         "format": float(fmt),
+        "answer_format": float(answer_format),
+        "cot_format": float(cot_format),
         "triple_f1": float(triple_f1),
         "entity_f1": float(entity_f1),
         "relation_f1": float(relation_f1),
+        "cot_pronunciation": float(cot_pronunciation),
+        "cot_pause": float(cot_pause),
         "reward": float(total_reward),
     }
 
@@ -231,9 +354,13 @@ class SpeechRESimpleReward(ORM):
                     print(
                         f"reward={row['reward']:.4f}, "
                         f"format={row['format']:.4f}, "
+                        f"answer_format={row['answer_format']:.4f}, "
+                        f"cot_format={row['cot_format']:.4f}, "
                         f"triple_f1={row['triple_f1']:.4f}, "
                         f"entity_f1={row['entity_f1']:.4f}, "
-                        f"relation_f1={row['relation_f1']:.4f}",
+                        f"relation_f1={row['relation_f1']:.4f}, "
+                        f"cot_pronunciation={row['cot_pronunciation']:.4f}, "
+                        f"cot_pause={row['cot_pause']:.4f}",
                         flush=True,
                     )
             print("=" * 100 + "\n", flush=True)

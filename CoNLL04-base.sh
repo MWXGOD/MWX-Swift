@@ -1,12 +1,12 @@
 CUDA_VISIBLE_DEVICES=0 python -m swift.cli.sft \
     --model /root/autodl-tmp/model/Qwen2-Audio-7B \
     --output_dir /root/autodl-tmp/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B \
-    --dataset "/root/autodl-fs/data/SRTE_data/CoNLL04/selection_v2/sft/train_with_relations.jsonl" \
+    --dataset "/root/autodl-fs/data/SRTE_data/CoNLL04/train_sft.jsonl" \
     --val_dataset "/root/autodl-fs/data/SRTE_data/CoNLL04/dev_with_relations.jsonl" \
     --tuner_type lora \
     --torch_dtype bfloat16 \
-    --num_train_epochs 5 \
-    --per_device_train_batch_size 1 \
+    --num_train_epochs 10 \
+    --per_device_train_batch_size 2 \
     --per_device_eval_batch_size 4 \
     --learning_rate 2e-4 \
     --lora_rank 8 \
