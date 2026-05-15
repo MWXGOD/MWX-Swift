@@ -6,9 +6,9 @@ export PYTHONUNBUFFERED=1
 
 # ===== 路径配置 =====
 # ADAPTER_PATH="/root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/v7-20260504-012044/checkpoint-376"
-ADAPTER_PATH="/root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/v4-20260429-225820/checkpoint-9380"
+ADAPTER_PATH="/root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/A-CSRTE-CoT-ALL/checkpoint-4690"
 
-BASE_OUTPUT_DIR="/root/autodl-tmp/MWX-Swift/output/CSRTE/selection_v2/grpo/Qwen2-Audio-7B-grpo"
+BASE_OUTPUT_DIR="/root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2-Audio-7B-grpo/CoT/"
 RUN_NAME="A_$(date +%Y%m%d_%H%M%S)"
 RUN_DIR="${BASE_OUTPUT_DIR}/${RUN_NAME}"
 
@@ -34,7 +34,7 @@ swift rlhf \
   --adapters "${ADAPTER_PATH}" \
   --output_dir "${RUN_DIR}" \
   --external_plugins /root/autodl-tmp/MWX-Swift/grpo_plugins/speechre_reward_simple.py \
-  --dataset /root/autodl-fs/data/SRTE_data/CSRTE/selection_v2/grpo/grpo_100.jsonl \
+  --dataset /root/autodl-fs/data/SRTE_data/CSRTE/train_grpo.jsonl \
   --val_dataset /root/autodl-fs/data/SRTE_data/CSRTE/dev_grpo.jsonl \
   --reward_funcs speechre_simple_reward \
   --tuner_type lora \
@@ -48,7 +48,7 @@ swift rlhf \
   --learning_rate 5e-6 \
   --temperature 1 \
   --top_p 0.95 \
-  --max_new_tokens 128 \
+  --max_new_tokens 512 \
   --max_length 2048 \
   --beta 0.04 \
   --eval_strategy steps \

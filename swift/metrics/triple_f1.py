@@ -105,6 +105,9 @@ def compute_triple_f1_from_texts(preds: Sequence[Optional[str]],
     batch_rte_lab, batch_ner_lab, batch_re_lab = batch_text2rte(labels)
     batch_rte_gen, batch_ner_gen, batch_re_gen = batch_text2rte(preds)
 
+    print("batch_rte_lab:", batch_rte_lab[0:2])
+    print("batch_rte_gen:", batch_rte_gen[0:2])
+    
     for lab, pred in zip(batch_rte_lab, batch_rte_gen):
         lab = _normalize_items(lab)
         pred = _normalize_items(pred)
@@ -264,3 +267,63 @@ class TripleF1Metrics(EvalMetrics):
         print('label sample:', lab_text_batch[:2])
 
         return compute_triple_f1_from_texts(gen_text_batch, lab_text_batch)
+
+def self_test():
+    """Run basic self tests for triple F1 metric parsing and scoring."""
+
+    labels = [
+        "<answer>A##rel1##B$$C##rel2##D</answer>",
+        "<answer>foo##rel3##bar</answer>",
+        "<answer>none</answer>",
+    ]
+
+    preds = [
+        "<answer>A##rel1##B$$X##rel2##Y</answer>",  # 1 triple correct, rel2 correct, A/B correct
+        "<think>xxx</think>foo##rel3##bar",         # test </think> fallback
+        "<answer></answer>",
+    ]
+
+    metrics = compute_triple_f1_from_texts(preds, labels)
+
+    print(metrics)
+
+    # RTE:
+    # gold triples: 3
+    # pred triples: 3
+    # correct triples: 2
+    assert abs(metrics["rte_p"] - 2 / 3) < 1e-8
+    assert abs(metrics["rte_r"] - 2 / 3) < 1e-8
+    assert abs(metrics["rte_f1"] - 2 / 3) < 1e-8
+
+    # RE:
+    # gold rels: rel1, rel2, rel3 => 3
+    # pred rels: rel1, rel2, rel3 => 3
+    # correct rels: 3
+    assert metrics["re_p"] == 1.0
+    assert metrics["re_r"] == 1.0
+    assert metrics["re_f1"] == 1.0
+
+    # NER:
+    # gold ents: A,B,C,D,foo,bar => 6
+    # pred ents: A,B,X,Y,foo,bar => 6
+    # correct ents: A,B,foo,bar => 4
+    assert abs(metrics["ner_p"] - 4 / 6) < 1e-8
+    assert abs(metrics["ner_r"] - 4 / 6) < 1e-8
+    assert abs(metrics["ner_f1"] - 4 / 6) < 1e-8
+
+    # extract_answer_text tests
+    assert extract_answer_text("xxx<answer>abc</answer>yyy") == "abc"
+    assert extract_answer_text("<think>reason</think>final") == "final"
+    assert extract_answer_text("raw answer") == "raw answer"
+
+    # text2rte tests
+    rte, ner, re = text2rte("<answer>A##r##B$$C##s##D</answer>")
+    assert rte == ["A##r##B", "C##s##D"]
+    assert ner == ["A", "B", "C", "D"]
+    assert re == ["r", "s"]
+
+    print("All self tests passed.")
+
+
+if __name__ == "__main__":
+    self_test()

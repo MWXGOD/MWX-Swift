@@ -1,12 +1,12 @@
 CUDA_VISIBLE_DEVICES=0 python -m swift.cli.sft \
     --model /root/autodl-tmp/model/Qwen2-Audio-7B \
-    --output_dir /root/autodl-tmp/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B \
-    --dataset "/root/autodl-fs/data/SRTE_data/CoNLL04/train_sft.jsonl" \
-    --val_dataset "/root/autodl-fs/data/SRTE_data/CoNLL04/dev_with_relations.jsonl" \
+    --output_dir /root/autodl-tmp/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B/ablation/ \
+    --dataset "/root/autodl-fs/data/SRTE_data/CoNLL04/no_relations/ablation/train_sft_bgk.jsonl" \
+    --val_dataset "/root/autodl-fs/data/SRTE_data/CoNLL04/no_relations/ablation/dev_sft_bgk.jsonl" \
     --tuner_type lora \
     --torch_dtype bfloat16 \
     --num_train_epochs 10 \
-    --per_device_train_batch_size 2 \
+    --per_device_train_batch_size 1 \
     --per_device_eval_batch_size 4 \
     --learning_rate 2e-4 \
     --lora_rank 8 \
@@ -19,7 +19,7 @@ CUDA_VISIBLE_DEVICES=0 python -m swift.cli.sft \
     --save_steps 50 \
     --save_total_limit 2 \
     --predict_with_generate true \
-    --max_new_tokens 128 \
+    --max_new_tokens 512 \
     --eval_metric triple_f1 \
     --metric_for_best_model f1 \
     --greater_is_better true \

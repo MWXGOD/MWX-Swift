@@ -2,7 +2,7 @@ CUDA_VISIBLE_DEVICES=0 python -m swift.cli.sft \
     --model /root/autodl-tmp/model/Qwen2-Audio-7B \
     --output_dir /root/autodl-tmp/MWX-Swift/output/ESRTE/Qwen2-Audio-7B \
     --dataset "/root/autodl-fs/data/SRTE_data/ESRTE/train_sft.jsonl" \
-    --val_dataset "/root/autodl-fs/data/SRTE_data/ESRTE/dev_with_relations.jsonl" \
+    --val_dataset "/root/autodl-fs/data/SRTE_data/ESRTE/dev_sft.jsonl" \
     --tuner_type lora \
     --torch_dtype bfloat16 \
     --num_train_epochs 10 \
@@ -19,7 +19,7 @@ CUDA_VISIBLE_DEVICES=0 python -m swift.cli.sft \
     --save_steps 1000 \
     --save_total_limit 2 \
     --predict_with_generate true \
-    --max_new_tokens 128 \
+    --max_new_tokens 512 \
     --eval_metric triple_f1 \
     --metric_for_best_model f1 \
     --greater_is_better true \

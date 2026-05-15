@@ -85,6 +85,18 @@ class BaseArguments(GenerationArguments, QuantizeArguments, DataArguments, Templ
     packing_length: Optional[int] = None
     packing_num_proc: int = 1
     lazy_tokenize: Optional[bool] = None
+    shuffle_target_triples: bool = field(
+        default=False,
+        metadata={
+            'help':
+            'Whether to shuffle the order of multiple target triples in the last assistant response during training.'
+        })
+    target_triple_separator: str = field(
+        default='$$',
+        metadata={'help': 'Separator used between multiple target triples in the assistant response.'})
+    target_triple_inner_separator: str = field(
+        default='##',
+        metadata={'help': 'Separator used inside each target triple, e.g. head##relation##tail.'})
     # hub
     use_hf: bool = False
     # None: use env var `MODELSCOPE_API_TOKEN`

@@ -5,7 +5,7 @@ from typing import List, Optional, Union
 
 from swift.arguments import SftArguments
 from swift.dataset import (AddLengthPreprocessor, DatasetLoader, EncodePreprocessor, IterablePackingDataset,
-                           LazyLLMDataset, PackingDataset, load_dataset)
+                           LazyLLMDataset, PackingDataset, TargetTripleShuffle, load_dataset)
 from swift.infer_engine import prepare_generation_config
 from swift.ray import RayHelper
 from swift.sequence_parallel import sequence_parallel
@@ -109,6 +109,9 @@ class SwiftSft(SwiftPipeline, TunerMixin):
     @RayHelper.function(group='default')
     def _prepare_dataset(self):
         args = self.args
+        if getattr(args, 'shuffle_target_triples', False):
+            logger.info('Target triple order shuffling is enabled for the training dataset. '
+                        'The last assistant response can be re-ordered during training-time encoding.')
         # Defer encoding to the training phase
         pre_process = not (hasattr(args, 'rlhf_type') and args.rlhf_type in ['grpo', 'gkd'])
         if args.cached_dataset or args.cached_val_dataset:
@@ -146,8 +149,14 @@ class SwiftSft(SwiftPipeline, TunerMixin):
             if i == 1 and predict_with_generate:
                 # val_dataset
                 continue
+            row_preprocess_fn = self._get_row_preprocess_fn(is_train=i == 0)
             if not args.streaming and args.truncation_strategy != 'split':
-                dataset = LazyLLMDataset(dataset, template.encode, strict=args.strict, random_state=args.data_seed)
+                dataset = LazyLLMDataset(
+                    dataset,
+                    template.encode,
+                    row_preprocess_fn=row_preprocess_fn,
+                    strict=args.strict,
+                    random_state=args.data_seed)
             if args.packing:
                 packing_dataset_cls = IterablePackingDataset if args.streaming else PackingDataset
                 dataset = packing_dataset_cls(
@@ -159,7 +168,7 @@ class SwiftSft(SwiftPipeline, TunerMixin):
                     strict=args.strict,
                     load_from_cache_file=args.load_from_cache_file)
             elif args.streaming:
-                preprocessor = EncodePreprocessor(template=template)
+                preprocessor = EncodePreprocessor(template=template, row_preprocess_fn=row_preprocess_fn)
                 dataset = preprocessor(
                     dataset,
                     num_proc=args.dataset_num_proc,
@@ -334,7 +343,10 @@ class SwiftSft(SwiftPipeline, TunerMixin):
             if not args.lazy_tokenize and not args.streaming:
                 # Compatible with cached_dataset, only additionally write length here.
                 preprocessor_cls = EncodePreprocessor if args.truncation_strategy == 'split' else AddLengthPreprocessor
-                preprocessor = preprocessor_cls(template=template)
+                row_preprocess_fn = None
+                if preprocessor_cls is EncodePreprocessor:
+                    row_preprocess_fn = self._get_row_preprocess_fn(is_train=i == 0)
+                preprocessor = preprocessor_cls(template=template, row_preprocess_fn=row_preprocess_fn)
                 batch_size = 100 if args.model_meta.is_multimodal else 1000
                 dataset = preprocessor(
                     dataset,
@@ -348,6 +360,16 @@ class SwiftSft(SwiftPipeline, TunerMixin):
         template.model = origin_template_model
 
         return datasets
+
+    def _get_row_preprocess_fn(self, *, is_train: bool):
+        args = self.args
+        if not is_train or not getattr(args, 'shuffle_target_triples', False):
+            return None
+        return TargetTripleShuffle(
+            enabled=True,
+            separator=args.target_triple_separator,
+            inner_separator=args.target_triple_inner_separator,
+            random_state=args.data_seed)
 
 
 def sft_main(args: Optional[Union[List[str], SftArguments]] = None):
