@@ -47,6 +47,11 @@ def _default_metrics_path(result_path: Path) -> Path:
 def parse_args():
     parser = argparse.ArgumentParser(description="Compute SpeechRE triple-F1 from swift infer JSONL results.")
     parser.add_argument("--result_path", required=True, help="Path to swift infer result JSONL.")
+    parser.add_argument(
+        "--label_path",
+        default=None,
+        help="Optional JSONL dataset path used to recover labels/solution when result rows do not contain them.",
+    )
     parser.add_argument("--metrics_path", default=None, help="Path to write metrics JSON. Defaults beside result_path.")
     parser.add_argument("--print_samples", type=int, default=0, help="Print the first N prediction/label pairs.")
     return parser.parse_args()
@@ -59,11 +64,25 @@ def main() -> None:
         raise FileNotFoundError(f"result_path does not exist: {result_path}")
 
     rows = _read_jsonl(result_path)
+    label_rows = None
+    if args.label_path:
+        label_path = Path(args.label_path)
+        if not label_path.exists():
+            raise FileNotFoundError(f"label_path does not exist: {label_path}")
+        label_rows = _read_jsonl(label_path)
+        if len(label_rows) != len(rows):
+            raise ValueError(
+                f"label_path row count mismatch: result has {len(rows)} rows, "
+                f"label_path has {len(label_rows)} rows"
+            )
+
     preds, labels = [], []
     missing_label_indices = []
     for idx, row in enumerate(rows):
         preds.append(row.get("response", ""))
         label = _extract_label(row)
+        if label is None and label_rows is not None:
+            label = _extract_label(label_rows[idx])
         labels.append(label)
         if label is None:
             missing_label_indices.append(idx)
@@ -75,6 +94,7 @@ def main() -> None:
     metrics = compute_triple_f1_from_texts(preds, labels)
     payload = {
         "result_path": str(result_path),
+        "label_path": str(args.label_path) if args.label_path else None,
         "num_samples": len(rows),
         "metrics": metrics,
     }

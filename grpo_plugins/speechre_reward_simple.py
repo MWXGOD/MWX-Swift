@@ -40,6 +40,15 @@ WEIGHT_RELATION_F1 = 0.05
 WEIGHT_PRONUNCIATION = 0.05
 WEIGHT_PAUSE = 0.05
 
+MAX_COMPLETION_CHARS = 4096
+MAX_ANSWER_CHARS = 2048
+MAX_TRIPLETS = 32
+MIN_COT_SIMILARITY_FOR_FULL_REWARD = 0.15
+MALFORMED_REWARD = 0.0
+LOW_COT_REWARD_CAP = 0.35
+EMPTY_ANSWER_WRONG_COT_CAP = 0.25
+REPETITION_REWARD_CAP = 0.05
+
 
 @dataclass(frozen=True)
 class ParsedTriplets:
@@ -93,6 +102,13 @@ def _clean_text(text: Optional[str]) -> str:
     return cleaned
 
 
+def has_answer_tags(text: Optional[str]) -> bool:
+    cleaned = _clean_text(text)
+    start = cleaned.rfind(ANSWER_OPEN)
+    end = cleaned.rfind(ANSWER_CLOSE)
+    return start != -1 and end != -1 and end > start
+
+
 def extract_answer_text(text: Optional[str]) -> str:
     cleaned = _clean_text(text)
     start = cleaned.rfind(ANSWER_OPEN)
@@ -144,6 +160,34 @@ def parse_cot(text: Optional[str]) -> ParsedCot:
     )
 
 
+def has_required_cot_fields(cot: ParsedCot) -> bool:
+    required_fields = ("pronunciation", "pause", "entities_bg")
+    return all(
+        isinstance(cot.payload, Mapping)
+        and str(cot.payload.get(field, "")).strip()
+        for field in required_fields
+    )
+
+
+def has_valid_cot_format(cot: ParsedCot) -> bool:
+    return bool(cot.has_think_tags and cot.is_valid_json and has_required_cot_fields(cot))
+
+
+def has_repetition_artifact(text: Optional[str]) -> bool:
+    raw = "" if text is None else str(text)
+    if re.search(r"(?:<ttt\|t|\|ttt\|t|tttt|(?:ent){8,}|<\|[^>]{0,20}){2,}", raw, flags=re.IGNORECASE):
+        return True
+    compact = re.sub(r"\s+", "", raw.lower())
+    for size in range(3, 13):
+        for i in range(0, max(len(compact) - size * 8 + 1, 0), size):
+            piece = compact[i:i + size]
+            if len(set(piece)) <= 2:
+                continue
+            if piece * 8 in compact:
+                return True
+    return False
+
+
 def sequence_similarity(pred: str, gold: str) -> float:
     pred_norm = _normalize_text(pred)
     gold_norm = _normalize_text(gold)
@@ -180,7 +224,7 @@ def pause_reward(pred_pause: str, gold_pause: str) -> float:
 def cot_reward(pred: ParsedCot, gold: ParsedCot) -> Tuple[float, float, float]:
     pronunciation = sequence_similarity(pred.pronunciation, gold.pronunciation)
     pause = pause_reward(pred.pause, gold.pause)
-    format_score = 1.0 if pred.has_think_tags and pred.is_valid_json else 0.0
+    format_score = 1.0 if has_valid_cot_format(pred) else 0.0
     return float(pronunciation), float(pause), float(format_score)
 
 
@@ -259,21 +303,22 @@ def parse_triplets(text: Optional[str]) -> ParsedTriplets:
 
 
 def format_reward(pred: ParsedTriplets, gold: ParsedTriplets) -> float:
-    if gold.is_none_output:
-        return 1.0 if pred.is_none_output else 0.0
     if gold.segment_count == 0:
-        return 1.0 if pred.segment_count == 0 else 0.0
+        return 1.0 if pred.segment_count == 0 and pred.cleaned_text == "" else 0.0
     if pred.is_none_output or pred.segment_count == 0:
         return 0.0
+    if pred.valid_segment_count != pred.segment_count:
+        return 0.0
+    if pred.valid_segment_count > MAX_TRIPLETS:
+        return 0.0
+    if len(pred.cleaned_text) > MAX_ANSWER_CHARS:
+        return 0.0
 
-    valid_ratio = pred.valid_segment_count / max(pred.segment_count, 1)
     if pred.separator_mode in {"standard", "single"}:
-        separator_score = 1.0
-    elif pred.separator_mode == "newline":
-        separator_score = 0.5
-    else:
-        separator_score = 0.0
-    return float(valid_ratio * separator_score)
+        return 1.0
+    if pred.separator_mode == "newline":
+        return 0.5
+    return 0.0
 
 
 def explain_simple_reward_case(completion: str, solution: str) -> Dict[str, Any]:
@@ -286,17 +331,29 @@ def explain_simple_reward_case(completion: str, solution: str) -> Dict[str, Any]
     entity_f1 = _safe_f1(pred.entities, gold.entities)
     relation_f1 = _safe_f1(pred.relations, gold.relations)
     cot_pronunciation, cot_pause, cot_format = cot_reward(pred_cot, gold_cot)
-    answer_format = format_reward(pred, gold)
+    answer_format = format_reward(pred, gold) if has_answer_tags(completion) else 0.0
     fmt = 0.5 * answer_format + 0.5 * cot_format
+    repetition_artifact = has_repetition_artifact(completion)
+    too_long = len("" if completion is None else str(completion)) > MAX_COMPLETION_CHARS
+    low_cot_similarity = min(cot_pronunciation, cot_pause) < MIN_COT_SIMILARITY_FOR_FULL_REWARD
 
-    total_reward = (
-        WEIGHT_FORMAT * fmt
-        + WEIGHT_TRIPLE_F1 * triple_f1
-        + WEIGHT_ENTITY_F1 * entity_f1
-        + WEIGHT_RELATION_F1 * relation_f1
-        + WEIGHT_PRONUNCIATION * cot_pronunciation
-        + WEIGHT_PAUSE * cot_pause
-    )
+    if cot_format == 0.0 or answer_format == 0.0 or too_long:
+        total_reward = MALFORMED_REWARD
+    else:
+        total_reward = (
+            WEIGHT_FORMAT * fmt
+            + WEIGHT_TRIPLE_F1 * triple_f1
+            + WEIGHT_ENTITY_F1 * entity_f1
+            + WEIGHT_RELATION_F1 * relation_f1
+            + WEIGHT_PRONUNCIATION * cot_pronunciation
+            + WEIGHT_PAUSE * cot_pause
+        )
+        if repetition_artifact:
+            total_reward = min(total_reward, REPETITION_REWARD_CAP)
+        elif gold.segment_count == 0 and low_cot_similarity:
+            total_reward = min(total_reward, EMPTY_ANSWER_WRONG_COT_CAP)
+        elif low_cot_similarity:
+            total_reward = min(total_reward, LOW_COT_REWARD_CAP)
 
     return {
         "prediction": pred,
@@ -311,6 +368,9 @@ def explain_simple_reward_case(completion: str, solution: str) -> Dict[str, Any]
         "relation_f1": float(relation_f1),
         "cot_pronunciation": float(cot_pronunciation),
         "cot_pause": float(cot_pause),
+        "repetition_artifact": bool(repetition_artifact),
+        "too_long": bool(too_long),
+        "low_cot_similarity": bool(low_cot_similarity),
         "reward": float(total_reward),
     }
 

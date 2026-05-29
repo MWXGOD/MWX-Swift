@@ -34,8 +34,8 @@ swift rlhf \
   --adapters "${ADAPTER_PATH}" \
   --output_dir "${RUN_DIR}" \
   --external_plugins /root/autodl-tmp/MWX-Swift/grpo_plugins/speechre_reward_simple.py \
-  --dataset /root/autodl-fs/data/SRTE_data/CSRTE/train_grpo.jsonl \
-  --val_dataset /root/autodl-fs/data/SRTE_data/CSRTE/dev_grpo.jsonl \
+  --dataset /root/autodl-fs/data/SRTE_data/CSRTE/no_relations/train_grpo.jsonl \
+  --val_dataset /root/autodl-fs/data/SRTE_data/CSRTE/no_relations/dev_grpo.jsonl \
   --reward_funcs speechre_simple_reward \
   --tuner_type lora \
   --torch_dtype bfloat16 \
@@ -46,8 +46,8 @@ swift rlhf \
   --num_generations_eval 1 \
   --gradient_accumulation_steps 8 \
   --learning_rate 5e-6 \
-  --temperature 1 \
-  --top_p 0.95 \
+  --temperature 0.7 \
+  --top_p 0.9 \
   --max_new_tokens 512 \
   --max_length 2048 \
   --beta 0.04 \

@@ -128,6 +128,7 @@ echo "[eval_speechre] result_path=${RESULT_PATH}"
 
 "${PYTHON_BIN}" scripts/eval_speechre_triple_f1.py \
   --result_path "${RESULT_PATH}" \
+  --label_path "${EVAL_DATASET}" \
   --metrics_path "${METRICS_PATH}"
 
 echo "[eval_speechre] metrics_path=${METRICS_PATH}"
