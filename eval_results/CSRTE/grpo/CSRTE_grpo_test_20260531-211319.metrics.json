@@ -1,0 +1,17 @@
+{
+  "result_path": "/home/muwenxuan/MWX-Swift/eval_results/CSRTE/grpo/CSRTE_grpo_test_20260531-211319.jsonl",
+  "label_path": "/home/muwenxuan/data/SRTE_data/CSRTE/no_relations/test_with_relations.jsonl",
+  "num_samples": 2855,
+  "metrics": {
+    "f1": 0.23107989464442494,
+    "rte_p": 0.27952421410365336,
+    "rte_r": 0.19694702184974558,
+    "rte_f1": 0.23107989464442494,
+    "ner_p": 0.5532371893218779,
+    "ner_r": 0.40426008968609867,
+    "ner_f1": 0.4671589584143024,
+    "re_p": 0.772093023255814,
+    "re_r": 0.4909426987060998,
+    "re_f1": 0.600225988700565
+  }
+}
