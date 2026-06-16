@@ -6,9 +6,9 @@ export PYTHONUNBUFFERED=1
 
 # ===== 路径配置 =====
 # ADAPTER_PATH="/home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/v7-20260504-012044/checkpoint-376"
-ADAPTER_PATH="/home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/Ablation/v0-20260529-225453/checkpoint-4690"
+ADAPTER_PATH="/home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/A-CSRTE-CoT-ALL/checkpoint-4690"
 
-BASE_OUTPUT_DIR="/home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2-Audio-7B-grpo/Ablation/"
+BASE_OUTPUT_DIR="/home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2-Audio-7B-grpo/CoT/"
 RUN_NAME="A_$(date +%Y%m%d_%H%M%S)"
 RUN_DIR="${BASE_OUTPUT_DIR}/${RUN_NAME}"
 
@@ -40,7 +40,7 @@ swift rlhf \
   --tuner_type lora \
   --torch_dtype bfloat16 \
   --num_train_epochs 5 \
-  --per_device_train_batch_size 4 \
+  --per_device_train_batch_size 8 \
   --per_device_eval_batch_size 8 \
   --num_generations 4 \
   --num_generations_eval 1 \

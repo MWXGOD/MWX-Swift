@@ -138,7 +138,7 @@ def main() -> None:
     parser.add_argument(
         "--dataset",
         type=str,
-        default="/home/muwenxuan/data/SRTE_data/CoNLL04/train_grpo.jsonl",
+        default="/root/autodl-fs/data/SRTE_data/CoNLL04/train_grpo.jsonl",
     )
     parser.add_argument("--limit", type=int, default=4)
     parser.add_argument("--max_tokens", type=int, default=128)

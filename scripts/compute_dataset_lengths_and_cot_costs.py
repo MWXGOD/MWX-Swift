@@ -9,7 +9,7 @@ from statistics import mean, median
 
 
 ROOT = Path("/root/autodl-tmp/MWX-Swift")
-DATA_ROOT = Path("/home/muwenxuan/data/SRTE_data")
+DATA_ROOT = Path("/root/autodl-fs/data/SRTE_data")
 DATASETS = ["CSRTE", "ESRTE", "CoNLL04", "ReTACRED"]
 COT_ROOT = ROOT / "output/CSRTE/Qwen2-Audio-7B-grpo/CoT"
 

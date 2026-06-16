@@ -1015,32 +1015,6 @@ class Template(ProcessorMixin):
         self,
         context_list: List[Context],
         loss_scale_list: Optional[List[float]] = None,
-    ) -> Tuple[List[int], List[int], List[float]]:
-        input_ids: List[int] = []
-        labels: List[int] = []
-        loss_scale: List[float] = []
-        if loss_scale_list is None:
-            loss_scale_list = [0.] * len(context_list)
-        for i, (context, loss_weight) in enumerate(zip(context_list, loss_scale_list)):
-            if isinstance(context, str):
-                token_list = self._tokenize(context)
-            else:
-                token_list = context
-            input_ids += token_list
-            if loss_scale_list[i] > 0.0:
-                labels += token_list
-            else:
-                labels += [-100] * len(token_list)
-            if not self.loss_scale.is_loss_scale_binary:
-                loss_scale.extend([loss_weight] * len(token_list))
-        if self.loss_scale.is_loss_scale_binary:
-            loss_scale = None
-        return input_ids, labels, loss_scale
-
-    def _encode_qwen2_audio_context_list(
-        self,
-        context_list: List[Context],
-        loss_scale_list: Optional[List[float]] = None,
         audio_path_list: Optional[List[str]] = None,
     ) -> Tuple[List[int], List[int], List[float]]:
 
@@ -1073,14 +1047,7 @@ class Template(ProcessorMixin):
 
                 else:
                     sample_rate = self.processor.feature_extractor.sampling_rate
-                    audio_input = audio_path_list[audio_ptr]
-                    if isinstance(audio_input, tuple):
-                        wav = audio_input[0]
-                        source_sr = audio_input[1] if len(audio_input) > 1 else sample_rate
-                        if isinstance(source_sr, (int, float)) and source_sr != sample_rate:
-                            wav = librosa.resample(wav, orig_sr=source_sr, target_sr=sample_rate)
-                    else:
-                        wav, _ = librosa.load(audio_input, sr=sample_rate, mono=True)
+                    wav, _ = librosa.load(audio_path_list[audio_ptr], sr=sample_rate, mono=True)
                     encoded = self.processor(
                         text=context,
                         audio=wav,
@@ -1116,6 +1083,8 @@ class Template(ProcessorMixin):
             loss_scale = None
 
         return input_ids, labels, loss_scale
+
+
 
 
 
@@ -1488,8 +1457,7 @@ class Template(ProcessorMixin):
         else:
             res_context_list, loss_scale_list = self._simplify_context_list(res_context_list, loss_scale_list, inputs)
             if self.tokenizer.model_meta.model_type and self.tokenizer.model_meta.model_type == 'qwen2_audio':
-                input_ids, labels, loss_scale = self._encode_qwen2_audio_context_list(
-                    res_context_list, loss_scale_list, inputs.audios)
+                input_ids, labels, loss_scale = self._encode_context_list(res_context_list, loss_scale_list, inputs.audios)
             else:
                 input_ids, labels, loss_scale = self._encode_context_list(res_context_list, loss_scale_list)
         self._add_dynamic_eos(input_ids, labels, loss_scale, self._encode_context_list(self.template_meta.suffix)[0])

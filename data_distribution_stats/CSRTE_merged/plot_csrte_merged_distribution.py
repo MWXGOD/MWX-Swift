@@ -5,7 +5,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-DATA_ROOT = Path("/home/muwenxuan/data/SRTE_data/CSRTE")
+DATA_ROOT = Path("/root/autodl-fs/data/SRTE_data/CSRTE")
 OUT_DIR = Path("/root/autodl-tmp/MWX-Swift/data_distribution_stats/CSRTE_merged")
 SPLITS = ["train", "dev", "test"]
 NO_RELATIONS = {"none", "no_relation", "no relation", "no-relation", "na", "n/a"}

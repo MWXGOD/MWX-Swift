@@ -52,13 +52,13 @@ case "${SPLIT}" in
     ;;
 esac
 
-BASE_MODEL="${BASE_MODEL:-/home/muwenxuan/model/Qwen2.5-Omni-3B}"
+BASE_MODEL="${BASE_MODEL:-/home/muwenxuan/model/Qwen2-Audio-7B}"
 DATA_ROOT="${DATA_ROOT:-/home/muwenxuan/data/SRTE_data}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-/home/muwenxuan/MWX-Swift/eval_results}"
 PYTHON_BIN="${PYTHON_BIN:-python}"
 
-CONLL04_SFT_CKPT="/root/autodl-tmp/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B/v2-20260429-225818/checkpoint-450"
-CONLL04_GRPO_CKPT="/root/autodl-tmp/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B-grpo/v10-20260430-120054/checkpoint-250"
+CONLL04_SFT_CKPT="/home/muwenxuan/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B/v2-20260429-225818/checkpoint-450"
+CONLL04_GRPO_CKPT="/home/muwenxuan/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B-grpo/v10-20260430-120054/checkpoint-250"
 
 if [[ -n "${ARG_CKPT}" ]]; then
   ADAPTER_PATH="${ARG_CKPT}"
@@ -83,7 +83,7 @@ if [[ -z "${ADAPTER_PATH}" ]]; then
   exit 1
 fi
 
-EVAL_DATASET="${EVAL_DATASET:-${DATA_ROOT}/${DATASET}/no_relations/${SPLIT}_with_relations.jsonl}"
+EVAL_DATASET="${EVAL_DATASET:-${DATA_ROOT}/${DATASET}/${SPLIT}_with_relations.jsonl}"
 if [[ ! -f "${EVAL_DATASET}" ]]; then
   echo "Evaluation dataset not found: ${EVAL_DATASET}" >&2
   exit 1

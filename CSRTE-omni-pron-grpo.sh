@@ -40,11 +40,11 @@ python -m swift.cli.rlhf \
   --tuner_type lora \
   --torch_dtype bfloat16 \
   --num_train_epochs 5 \
-  --per_device_train_batch_size 4 \
+  --per_device_train_batch_size 1 \
   --per_device_eval_batch_size 8 \
   --num_generations 4 \
   --num_generations_eval 1 \
-  --gradient_accumulation_steps 16 \
+  --gradient_accumulation_steps 32 \
   --learning_rate 5e-6 \
   --temperature 1 \
   --top_p 0.95 \

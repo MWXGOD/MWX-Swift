@@ -21,14 +21,14 @@ class TestSpeechRERewards(unittest.TestCase):
         self.assertEqual(len(registry["ESRTE"]), 53)
 
     def test_infer_dataset_from_audio_path(self):
-        dataset = infer_dataset_name("/home/muwenxuan/data/SRTE_data/CSRTE/audio/example.wav")
+        dataset = infer_dataset_name("/root/autodl-fs/data/SRTE_data/CSRTE/audio/example.wav")
         self.assertEqual(dataset, "CSRTE")
 
     def test_conll04_exact_match_scores_full_reward(self):
         result = explain_reward_case(
             completion="Martin Van Buren##Live_In##Kinderhook , N.Y.",
             solution="Martin Van Buren##Live_In##Kinderhook , N.Y.",
-            audio_path="/home/muwenxuan/data/SRTE_data/CoNLL04/audio/train-28.wav",
+            audio_path="/root/autodl-fs/data/SRTE_data/CoNLL04/audio/train-28.wav",
         )
 
         self.assertEqual(result["dataset"], "CoNLL04")
@@ -44,7 +44,7 @@ class TestSpeechRERewards(unittest.TestCase):
         result = explain_reward_case(
             completion="Martin Van Buren##Work_For##Kinderhook , N.Y.",
             solution="Martin Van Buren##Live_In##Kinderhook , N.Y.",
-            audio_path="/home/muwenxuan/data/SRTE_data/CoNLL04/audio/train-28.wav",
+            audio_path="/root/autodl-fs/data/SRTE_data/CoNLL04/audio/train-28.wav",
         )
 
         self.assertAlmostEqual(result["rewards"]["accuracy"], 0.0)
@@ -59,7 +59,7 @@ class TestSpeechRERewards(unittest.TestCase):
         result = explain_reward_case(
             completion="Tom Waits##Person:business/work:Person##Francis Thumm",
             solution="Tom Waits##Person:business/work:Person##Francis Thumm",
-            audio_path="/home/muwenxuan/data/SRTE_data/ESRTE/audio/common_voice_en_20964299.wav",
+            audio_path="/root/autodl-fs/data/SRTE_data/ESRTE/audio/common_voice_en_20964299.wav",
         )
 
         self.assertEqual(result["dataset"], "ESRTE")
@@ -73,7 +73,7 @@ class TestSpeechRERewards(unittest.TestCase):
         result = explain_reward_case(
             completion="包应登##人物:共指:人物##稺升\n包应登##人物:居住于:地点##钱塘县",
             solution="包应登##人物:共指:人物##稺升$$包应登##人物:居住于:地点##钱塘县",
-            audio_path="/home/muwenxuan/data/SRTE_data/CSRTE/audio/common_voice_zh-CN_18682400.wav",
+            audio_path="/root/autodl-fs/data/SRTE_data/CSRTE/audio/common_voice_zh-CN_18682400.wav",
         )
 
         self.assertEqual(result["prediction"]["separator_mode"], "newline")
@@ -90,7 +90,7 @@ class TestSpeechRERewards(unittest.TestCase):
                 "包应登##人物:不存在的关系##杭州"
             ),
             solution="包应登##人物:共指:人物##稺升$$包应登##人物:居住于:地点##钱塘县",
-            audio_path="/home/muwenxuan/data/SRTE_data/CSRTE/audio/common_voice_zh-CN_18682400.wav",
+            audio_path="/root/autodl-fs/data/SRTE_data/CSRTE/audio/common_voice_zh-CN_18682400.wav",
         )
 
         self.assertEqual(result["prediction"]["illegal_relation_count"], 1)
@@ -102,7 +102,7 @@ class TestSpeechRERewards(unittest.TestCase):
         result = explain_reward_case(
             completion="包应登#人物:共指:人物#稺升",
             solution="包应登##人物:共指:人物##稺升",
-            audio_path="/home/muwenxuan/data/SRTE_data/CSRTE/audio/common_voice_zh-CN_18682400.wav",
+            audio_path="/root/autodl-fs/data/SRTE_data/CSRTE/audio/common_voice_zh-CN_18682400.wav",
         )
 
         self.assertEqual(result["prediction"]["malformed_count"], 1)
@@ -114,7 +114,7 @@ class TestSpeechRERewards(unittest.TestCase):
         result = explain_reward_case(
             completion="AP##OrgBased_In##LOS ANGELES$$AP##OrgBased_In##LOS ANGELES",
             solution="AP##OrgBased_In##LOS ANGELES",
-            audio_path="/home/muwenxuan/data/SRTE_data/CoNLL04/audio/train-647.wav",
+            audio_path="/root/autodl-fs/data/SRTE_data/CoNLL04/audio/train-647.wav",
         )
 
         self.assertEqual(result["prediction"]["duplicate_count"], 1)
@@ -126,7 +126,7 @@ class TestSpeechRERewards(unittest.TestCase):
         result = explain_reward_case(
             completion="None",
             solution="None",
-            audio_path="/home/muwenxuan/data/SRTE_data/ESRTE/audio/common_voice_en_22927769.wav",
+            audio_path="/root/autodl-fs/data/SRTE_data/ESRTE/audio/common_voice_en_22927769.wav",
         )
 
         self.assertTrue(result["prediction"]["is_none_output"])
@@ -136,7 +136,7 @@ class TestSpeechRERewards(unittest.TestCase):
         result = explain_reward_case(
             completion="",
             solution="None",
-            audio_path="/home/muwenxuan/data/SRTE_data/ESRTE/audio/common_voice_en_22927769.wav",
+            audio_path="/root/autodl-fs/data/SRTE_data/ESRTE/audio/common_voice_en_22927769.wav",
         )
 
         self.assertFalse(result["prediction"]["is_none_output"])
@@ -149,8 +149,8 @@ class TestSpeechRERewards(unittest.TestCase):
             completions=["None", "Tom Waits##Person:business/work:Person##Francis Thumm"],
             solution=["None", "Tom Waits##Person:business/work:Person##Francis Thumm"],
             audios=[
-                ["/home/muwenxuan/data/SRTE_data/ESRTE/audio/common_voice_en_22927769.wav"],
-                ["/home/muwenxuan/data/SRTE_data/ESRTE/audio/common_voice_en_20964299.wav"],
+                ["/root/autodl-fs/data/SRTE_data/ESRTE/audio/common_voice_en_22927769.wav"],
+                ["/root/autodl-fs/data/SRTE_data/ESRTE/audio/common_voice_en_20964299.wav"],
             ],
         )
 

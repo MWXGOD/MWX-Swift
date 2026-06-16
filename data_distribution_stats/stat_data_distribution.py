@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-DATA_ROOT = Path("/home/muwenxuan/data/SRTE_data")
+DATA_ROOT = Path("/root/autodl-fs/data/SRTE_data")
 OUT_DIR = Path("/root/autodl-tmp/MWX-Swift/data_distribution_stats")
 DATASETS = ["CoNLL04", "CSRTE", "ESRTE", "ReTACRED"]
 SPLITS = ["train", "dev", "test"]

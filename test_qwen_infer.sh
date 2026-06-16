@@ -1,6 +1,6 @@
 python scripts/debug_qwen2_audio_grpo_rollout.py \
   --model /home/muwenxuan/model/Qwen2-Audio-7B \
-  --adapters "/home/muwenxuan/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B/v1-20260428-180541/checkpoint-580" \
+  --adapters "/home/muwenxuan/MWX-Swift-old-2/output/CoNLL04/Qwen2-Audio-7B/v1-20260428-180541/checkpoint-580" \
   --dataset /home/muwenxuan/data/SRTE_data/CoNLL04/train_grpo.jsonl \
   --limit 4 \
   --max_tokens 128 \

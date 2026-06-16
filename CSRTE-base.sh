@@ -1,8 +1,8 @@
-CUDA_VISIBLE_DEVICES=0 python -m swift.cli.sft \
+CUDA_VISIBLE_DEVICES=1 python -m swift.cli.sft \
     --model /home/muwenxuan/model/Qwen2-Audio-7B \
     --output_dir /home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2-Audio-7B \
-    --dataset "/home/muwenxuan/data/SRTE_data/CSRTE/train_sft.jsonl" \
-    --val_dataset "/home/muwenxuan/data/SRTE_data/CSRTE/dev_sft.jsonl" \
+    --dataset "/home/muwenxuan/data/SRTE_data/CSRTE/no_relations/ablation/train_sft_pron_pause.jsonl" \
+    --val_dataset "/home/muwenxuan/data/SRTE_data/CSRTE/no_relations/ablation/dev_sft_pron_pause.jsonl" \
     --tuner_type lora \
     --torch_dtype bfloat16 \
     --num_train_epochs 10 \
