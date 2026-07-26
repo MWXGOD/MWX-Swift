@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 42GB
 # https://github.com/modelscope/ms-swift/pull/5277
 CUDA_VISIBLE_DEVICES=0 \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # GME/GTE models or your checkpoints are also supported
 # transformers/vllm/sglang supported
 CUDA_VISIBLE_DEVICES=0 swift deploy \

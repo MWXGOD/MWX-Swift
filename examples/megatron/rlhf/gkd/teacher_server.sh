@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Teacher server must be running first:
 #   CUDA_VISIBLE_DEVICES=0 vllm serve Qwen/Qwen2.5-7B-Instruct --port 8000 --max-logprobs 64
 

@@ -1,4 +1,5 @@
 #!/bin/bash
+export OMP_NUM_THREADS=1
 ASCEND_RT_VISIBLE_DEVICES=0,1 \
 NPROC_PER_NODE=2 \
 swift sft \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # with padding_free: 4 * 47GiB, 1.90s/it
 # without padding_free: 4 * 57GiB 3.32s/it
 NPROC_PER_NODE=4 \

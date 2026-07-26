@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 CUDA_VISIBLE_DEVICES=2 \
 swift rollout \
     --model Qwen/Qwen3-1.7B

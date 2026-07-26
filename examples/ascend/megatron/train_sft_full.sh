@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 PYTORCH_NPU_ALLOC_CONF='expandable_segments:True' \
 NPROC_PER_NODE=4 \
 megatron sft \

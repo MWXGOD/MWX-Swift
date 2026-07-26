@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 4 * 60GiB
 # Note: Due to linear attention, this model currently does not support padding_free and packing.
 CUDA_VISIBLE_DEVICES=0,1,2,3 \

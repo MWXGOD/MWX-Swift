@@ -1,5 +1,7 @@
 # Copyright (c) ModelScope Contributors. All rights reserved.
 import base64
+import ctypes
+import gc
 import concurrent.futures
 import inspect
 import json
@@ -463,11 +465,26 @@ class RolloutTrainerMixin(RLHFTrainerMixin):
                 'peft_config': asdict(peft_config),
                 'lora_tensors': lora_params,
             }
-            if vllm_supports_lora_load_inplace():
+            remove_lora = getattr(self.engine.engine, 'remove_lora', None)
+            if callable(remove_lora):
+                try:
+                    remove_lora(VLLM_LORA_INT_ID)
+                    req_kw['load_inplace'] = False
+                except Exception:
+                    req_kw['load_inplace'] = True
+            elif vllm_supports_lora_load_inplace():
                 req_kw['load_inplace'] = True
             lora_request = TensorLoRARequest(**req_kw)
             self.engine.engine.add_lora(lora_request)
+            del lora_request
+            gc.collect()
+            torch.cuda.empty_cache()
+            try:
+                ctypes.CDLL('libc.so.6').malloc_trim(0)
+            except OSError:
+                pass
         del lora_params
+        gc.collect()
 
     def _get_vllm_param_names_for_mapping(self):
         """Get vLLM runtime parameter names for base_layer mapping.

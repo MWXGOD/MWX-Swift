@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 CUDA_VISIBLE_DEVICES=0,1,2,3 \
 swift infer \
     examples/yaml/megatron/infer.yaml \

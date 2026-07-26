@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 pip install "transformers>=4.48,<5"
 
 CUDA_VISIBLE_DEVICES=0 \

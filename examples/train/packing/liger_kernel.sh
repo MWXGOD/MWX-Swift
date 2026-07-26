@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Env: 4 * A100
 # https://github.com/modelscope/ms-swift/blob/main/examples/megatron/long_text.sh
 # Max Length: 16K

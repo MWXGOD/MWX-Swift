@@ -1,4 +1,5 @@
 #!/bin/bash
+export OMP_NUM_THREADS=1
 MODELSCOPE_CACHE_DIR=/modelscope_cache
 CODE_DIR=$PWD
 MODELSCOPE_SDK_DEBUG=True

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 8 * 60GiB; 9s/it
 # For ease of use, we use moonshotai/Moonlight-16B-A3B-Instruct, which is also based on the DeepseekV3ForCausalLM architecture.
 # https://modelscope.cn/models/moonshotai/Moonlight-16B-A3B-Instruct/file/view/master/config.json?status=1

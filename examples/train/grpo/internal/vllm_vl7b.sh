@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 MAX_PIXELS=1003520 \
 NPROC_PER_NODE=8 \
 swift rlhf \

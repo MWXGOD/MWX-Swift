@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 16 * 64GiB Ascend A3
 # Modified from https://github.com/modelscope/ms-swift/blob/main/examples/models/qwen3_vl/mcore_full.sh
 export TASK_QUEUE_ENABLE=2

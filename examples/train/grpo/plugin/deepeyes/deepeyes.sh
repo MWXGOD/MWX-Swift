@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 8 * 80G
 # docs: https://swift.readthedocs.io/en/latest/Instruction/GRPO/AdvancedResearch/deepeyes.html
 

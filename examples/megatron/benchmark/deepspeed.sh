@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 8 * 80GiB
 # Corresponding Megatron-SWIFT script reference:
 # https://github.com/modelscope/ms-swift/tree/main/examples/megatron/base_to_chat.sh

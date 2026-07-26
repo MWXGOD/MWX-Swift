@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 2 * 80GiB
 # For inference code, refer to: examples/infer/demo_embedding.py
 PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True' \

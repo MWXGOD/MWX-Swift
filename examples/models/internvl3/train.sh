@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 24GiB
 pip install "transformers==4.51.*"
 

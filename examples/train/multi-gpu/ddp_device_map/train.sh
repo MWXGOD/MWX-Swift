@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 14GiB * 4
 nproc_per_node=2
 

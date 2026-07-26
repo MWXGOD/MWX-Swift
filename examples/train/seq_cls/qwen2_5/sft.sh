@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # If `num_labels` is provided, it will be considered a classification task,
 # and AutoModelForSequenceClassification will be used to load the model.
 # You can also specify `--model Qwen/Qwen2.5-0.5B-Instruct --use_chat_template true`.

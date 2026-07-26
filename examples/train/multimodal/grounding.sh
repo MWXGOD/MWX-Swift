@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 20GiB
 # You can refer to `https://github.com/QwenLM/Qwen2.5-VL` for the meaning of the `MAX_PIXELS` parameter.
 CUDA_VISIBLE_DEVICES=0 \

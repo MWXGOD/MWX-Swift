@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # OPSD Fixed Teacher Mode (Self-Distillation) - Megatron
 # Paper: Self-Distilled Reasoner (arXiv:2601.18734)
 # Teacher = base model (disable_adapter), Student = LoRA-adapted model

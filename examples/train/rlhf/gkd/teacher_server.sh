@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # GKD Training with External Teacher Model Server (vLLM)
 # ===================== Step 1: Start Teacher Server =====================
 # Run in a separate terminal / GPU:

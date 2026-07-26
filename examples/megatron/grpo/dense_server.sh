@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # MAX_PIXELS=602112 \
 # CUDA_VISIBLE_DEVICES=6,7 \
 # swift rollout \

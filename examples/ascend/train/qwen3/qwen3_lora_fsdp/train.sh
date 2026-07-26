@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # hardware: Atlas 900 A2
 # For NPU, in Transformers versions 5.0 and above, it is recommended to disable
 # cpu_ram_efficient_loading in fsdp.json to avoid timeout issues at the first

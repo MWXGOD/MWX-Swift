@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 9GiB
 pip install "transformers==4.41.*" "peft==0.11.*"
 # pip uninstall autoawq

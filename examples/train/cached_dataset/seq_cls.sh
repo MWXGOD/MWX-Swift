@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # ms-swift>=3.12
 OMP_NUM_THREADS=14 \
 MAX_PIXELS=1003520 \

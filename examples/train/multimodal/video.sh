@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 2*24GB
 # You can refer to `https://github.com/QwenLM/Qwen2.5-VL` for the meaning of the `VIDEO_MAX_PIXELS` parameter.
 nproc_per_node=2

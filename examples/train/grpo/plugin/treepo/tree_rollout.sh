@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # This script is a example for multi-turn training with tree-rollout.
 # Regarding parameter configuration, currently tree_rollout, acting as the inference side, cannot receive relevant training parameters. Please note the following:
 #   1.Ensure that max_tree_width in tree_rollout is equal to num_generations.

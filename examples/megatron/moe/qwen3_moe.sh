@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # ZeRO3: 91.2s/it; 16 * 80GiB
 # Megatron-LM: 9.6s/it; 16 * 60GiB
 # Launch using Alibaba Cloud DLC

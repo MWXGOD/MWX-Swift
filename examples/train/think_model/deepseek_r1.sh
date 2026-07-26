@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 18GB
 CUDA_VISIBLE_DEVICES=0 \
 swift sft \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 8*80G GPU
 # GSPO https://arxiv.org/pdf/2507.18071
 # hyperparameter

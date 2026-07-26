@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 2 * 60GiB, 2.7s/it
 # Note: The conversion script has no differences.
 # It will read the new_special_tokens parameter from args.json.

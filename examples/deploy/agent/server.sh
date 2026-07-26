@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 CUDA_VISIBLE_DEVICES=0 swift deploy \
     --model Qwen/Qwen2.5-7B-Instruct \
     --infer_backend vllm \

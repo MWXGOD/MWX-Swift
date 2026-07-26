@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 10GB
 # pip install hqq
 CUDA_VISIBLE_DEVICES=0 \

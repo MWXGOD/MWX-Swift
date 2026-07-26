@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # wandb result link: https://wandb.ai/tastelikefeet/tastelikefeet?nw=nwuseryuzezyz
 # model link: https://www.modelscope.cn/models/swift/Qwen2-7B-Agent-GRPO
 # WANDB_API_KEY=xxx \

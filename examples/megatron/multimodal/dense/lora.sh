@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 2 * 23GiB; 2.3s/it
 PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True' \
 NPROC_PER_NODE=2 \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Reinforce++-Baseline in https://arxiv.org/abs/2501.03262
 
 PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True' \

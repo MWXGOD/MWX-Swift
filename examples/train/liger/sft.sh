@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # test env: 4 * A100
 # Using use_liger_kernel and packing: 4 * 42GB, 1 hour 35 minutes
 # Not using use_liger_kernel: 4 * 54GB, 1 hour 40 minutes

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # For more information on multi-node training launch methods, refer to:
 # https://github.com/modelscope/ms-swift/tree/main/examples/train/multi-node
 

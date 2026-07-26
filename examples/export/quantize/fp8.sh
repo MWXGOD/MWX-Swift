@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Due to the structural changes made to MoE architecture in `transformers>=5.0`,
 # if you need to apply FP8 quantization to MoE models, please use `megatron export`
 # (compatible with vLLM inference).

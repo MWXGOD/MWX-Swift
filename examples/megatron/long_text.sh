@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Env: 4 * A100
 # Max Length: 32K
 # GPU Memory: 4 * 50GB, Training Speed 23s/it

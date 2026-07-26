@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 2 * 50GiB
 PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True' \
 ENABLE_AUDIO_OUTPUT=0 \

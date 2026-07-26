@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # If `num_labels` is provided, it will be considered a classification task,
 # and AutoModelForSequenceClassification will be used to load the model.
 # The BERT model does not require templates, so it can usually be used without registration.

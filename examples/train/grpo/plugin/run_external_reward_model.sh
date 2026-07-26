@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # see rm_plugin example in swift/rewards/rm_plugin.py
 # register customized plugin in external_plugins file
 

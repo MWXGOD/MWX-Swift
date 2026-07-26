@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # test_env: H20, cuda12.9
 # FP8: 8 * 58GiB 8s/it
 # BF16: 8 * 52GiB 13s/it

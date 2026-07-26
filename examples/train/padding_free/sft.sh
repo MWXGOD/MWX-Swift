@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Supported multimodal models reference:
 # https://github.com/modelscope/ms-swift/blob/main/examples/train/packing/qwen2_5_vl.sh
 # without padding_free: 4 * 60GiB, 26h

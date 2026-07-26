@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # NOTE: Requires NCCL connectivity between the training master node and rollout nodes
 # This script demonstrates multi-node rollout and multi-node training with swift.
 # node1 and node2: multi-node rollout servers

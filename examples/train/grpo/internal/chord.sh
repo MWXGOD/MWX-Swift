@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 8*80G GPU
 # CHORD https://arxiv.org/abs/2508.11408
 # GRPO total batch = 32(prompts)*8(num_generations) = 256 =  8(gpus) * 4(per_device_train_batch_size) * 8(gradient_accumulation_steps)

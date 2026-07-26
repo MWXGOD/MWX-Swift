@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # OPSD Training Script
 # Paper: https://arxiv.org/abs/2601.18734
 #

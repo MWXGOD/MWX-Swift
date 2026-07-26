@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Env: 8 * H800
 # Max Length: 65536
 # GPU Memory: 8 * 80GiB, Training Speed 18.97s/it

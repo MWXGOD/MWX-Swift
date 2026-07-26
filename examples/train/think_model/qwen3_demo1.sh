@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # use `--loss_scale ignore_empty_think`
 # Avoid losing the think capability by ignoring the loss of empty `<think>\n\n</think>\n\n`
 # This method is also applicable to the Deepseek-R1 series of models.

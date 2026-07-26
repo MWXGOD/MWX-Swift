@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 22GB
 # Change: https://github.com/modelscope/ms-swift/blob/main/swift/callbacks/early_stop.py
 # If you have custom implementations

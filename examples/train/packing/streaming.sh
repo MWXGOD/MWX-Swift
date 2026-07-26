@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 4 * 36GB
 # A demo using the Hugging Face dataset
 # The first model weights will be saved around step 70.

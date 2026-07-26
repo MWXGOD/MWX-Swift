@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # If not using flash_attn, or transformers<4.44,
 # or encountering an abnormally large loss (i.e., the model does not support packing),
 # please remove `--packing true`.

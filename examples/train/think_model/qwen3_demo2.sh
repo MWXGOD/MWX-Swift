@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # use `swift/self-cognition:qwen3`
 # Avoid losing the thinking capability by appending `/no_think` to the dataset query.
 # https://github.com/modelscope/ms-swift/blob/77985c2ccdac8ed4037174ee222e79d1f1d5059d/swift/llm/dataset/dataset/llm.py#L835

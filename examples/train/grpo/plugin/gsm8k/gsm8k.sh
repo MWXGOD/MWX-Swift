@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 SYSTEM_PROMPT="""You are a helpful math assistant. Solve the problem step by step and put your final answer within \\boxed{}."""
 
 CUDA_VISIBLE_DEVICES=0,1,2,3 \

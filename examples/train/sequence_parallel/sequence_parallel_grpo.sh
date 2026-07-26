@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 NPROC_PER_NODE=8 \
 PYTORCH_CUDA_ALLOC_CONF='' \
 swift rlhf \
@@ -8,6 +9,7 @@ swift rlhf \
     --vllm_mode colocate \
     --vllm_gpu_memory_utilization 0.5 \
     --vllm_max_model_len 2048 \
+    --vllm_mm_processor_cache_gb 0 \
     --vllm_tensor_parallel_size 4 \
     --dataset AI-MO/NuminaMath-TIR#5000 \
     --load_from_cache_file true \

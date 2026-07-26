@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 4*35GB
 # A demo for four modalities that can be run directly
 nproc_per_node=4

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # You need to have a deployed model or api service first
 CUDA_VISIBLE_DEVICES=0 swift app \
     --model '<model_name>' \

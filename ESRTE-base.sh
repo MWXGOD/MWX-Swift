@@ -1,8 +1,9 @@
+export OMP_NUM_THREADS=1
 CUDA_VISIBLE_DEVICES=0 python -m swift.cli.sft \
-    --model /home/muwenxuan/model/Qwen2-Audio-7B \
-    --output_dir /home/muwenxuan/MWX-Swift/output/ESRTE/Qwen2-Audio-7B \
-    --dataset "/home/muwenxuan/data/SRTE_data/ESRTE/train_sft.jsonl" \
-    --val_dataset "/home/muwenxuan/data/SRTE_data/ESRTE/dev_sft.jsonl" \
+    --model /root/autodl-tmp/model/Qwen2-Audio-7B \
+    --output_dir /root/autodl-tmp/MWX-Swift/output/ESRTE/Qwen2-Audio-7B \
+    --dataset "/root/autodl-fs/data/SRTE_data/ESRTE/train_sft.jsonl" \
+    --val_dataset "/root/autodl-fs/data/SRTE_data/ESRTE/dev_sft.jsonl" \
     --tuner_type lora \
     --torch_dtype bfloat16 \
     --num_train_epochs 10 \

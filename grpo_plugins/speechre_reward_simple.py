@@ -1,6 +1,7 @@
 import json
 import re
 import sys
+from collections import Counter
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -93,6 +94,23 @@ def _safe_f1(predicted: Iterable[Any], gold: Iterable[Any]) -> float:
     hit = len(pred_set & gold_set)
     precision = hit / len(pred_set)
     recall = hit / len(gold_set)
+    if precision + recall == 0:
+        return 0.0
+    return 2 * precision * recall / (precision + recall)
+
+
+def _multiset_f1(predicted: Iterable[Any], gold: Iterable[Any]) -> float:
+    pred_counts = Counter(predicted)
+    gold_counts = Counter(gold)
+    pred_total = sum(pred_counts.values())
+    gold_total = sum(gold_counts.values())
+    if pred_total == 0 and gold_total == 0:
+        return 1.0
+    if pred_total == 0 or gold_total == 0:
+        return 0.0
+    hit = sum((pred_counts & gold_counts).values())
+    precision = hit / pred_total
+    recall = hit / gold_total
     if precision + recall == 0:
         return 0.0
     return 2 * precision * recall / (precision + recall)
@@ -217,24 +235,26 @@ def sequence_similarity(pred: str, gold: str) -> float:
 
 def _pause_signature(text: str) -> Tuple[str, Tuple[int, ...]]:
     tokens = re.split(r"(<pause>)", text, flags=re.IGNORECASE)
-    words: List[str] = []
+    text_parts: List[str] = []
     pause_positions: List[int] = []
+    text_length = 0
     for token in tokens:
-        token = token.strip()
-        if not token:
-            continue
         if token.lower() == "<pause>":
-            pause_positions.append(len(words))
+            pause_positions.append(text_length)
             continue
-        words.extend(piece for piece in re.split(r"\s+", _normalize_text(token)) if piece)
-    return " ".join(words), tuple(pause_positions)
+        normalized = re.sub(r"\s+", "", _normalize_text(token))
+        if not normalized:
+            continue
+        text_parts.append(normalized)
+        text_length += len(normalized)
+    return "".join(text_parts), tuple(pause_positions)
 
 
 def pause_reward(pred_pause: str, gold_pause: str) -> float:
     pred_base, pred_positions = _pause_signature(pred_pause)
     gold_base, gold_positions = _pause_signature(gold_pause)
     text_score = sequence_similarity(pred_base, gold_base)
-    position_score = _safe_f1(pred_positions, gold_positions)
+    position_score = _multiset_f1(pred_positions, gold_positions)
     return 0.5 * text_score + 0.5 * position_score
 
 

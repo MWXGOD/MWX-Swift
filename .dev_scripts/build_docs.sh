@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 pip install -r requirements/docs.txt
 cd docs
 rm -rf build

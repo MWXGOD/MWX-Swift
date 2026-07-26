@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # register customized plugins in plugin.py file
 
 PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True' \

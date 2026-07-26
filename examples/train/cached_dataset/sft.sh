@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # ms-swift>=3.11
 swift export \
     --model Qwen/Qwen2.5-7B \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 CUDA_VISIBLE_DEVICES=0 \
 swift eval \
     --model Qwen/Qwen2.5-1.5B-Instruct \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # https://arxiv.org/abs/2411.10442
 # modified from swift/examples/train/multimodal/rlhf/dpo/full.sh
 nproc_per_node=4

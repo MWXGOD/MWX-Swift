@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # If the weights have been merged, please use `--model`.
 CUDA_VISIBLE_DEVICES=0 \
 swift infer \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # use device_map
 # 8 * 70GiB
 IMAGE_MAX_TOKEN_NUM=1024 \

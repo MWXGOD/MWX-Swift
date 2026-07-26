@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # merge-lora
 CUDA_VISIBLE_DEVICES=0 swift export \
     --adapters swift/test_bert \
