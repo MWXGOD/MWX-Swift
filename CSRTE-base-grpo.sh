@@ -3,6 +3,8 @@ set -Eeuo pipefail
 
 export CUDA_VISIBLE_DEVICES=0
 export PYTHONUNBUFFERED=1
+export VLLM_MM_INPUT_CACHE_GIB=4
+
 
 # ===== 路径配置 =====
 # ADAPTER_PATH="/home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/v7-20260504-012044/checkpoint-376"

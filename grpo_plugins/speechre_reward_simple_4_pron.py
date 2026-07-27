@@ -1,4 +1,6 @@
 import json
+import os
+import psutil
 import re
 import sys
 from dataclasses import dataclass
@@ -456,6 +458,11 @@ class SpeechRESimplePronReward(ORM):
                         flush=True,
                     )
             print("=" * 100 + "\n", flush=True)
+            _p = psutil.Process(os.getpid())
+            _mi = _p.memory_info()
+            _cg = open("/sys/fs/cgroup/memory.current", encoding="utf-8").read().strip() if os.path.exists("/sys/fs/cgroup/memory.current") else "NA"
+            _cg_gib = float(_cg) / 65191544 if _cg.isdigit() else -1
+            print(f"[Resource] pid={_p.pid} cpu={_p.cpu_percent(interval=0.1):.2f}% rss={_mi.rss / 1073741824:.2f} GiB process_mem={_p.memory_percent():.2f}% cgroup_current={_cg_gib:.2f} GiB", flush=True)
 
         return rewards
 
