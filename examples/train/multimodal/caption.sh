@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 22GiB
 # You can refer to `https://github.com/QwenLM/Qwen2.5-VL` for the meaning of the `MAX_PIXELS` parameter.
 # 1003520 = 1280 * 28 * 28

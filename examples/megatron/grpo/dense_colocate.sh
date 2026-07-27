@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # DP size = world_size // (context_parallel_size * tensor_model_parallel_size * pipeline_model_parallel_size)
 #         = 8 // (1 * 1 * 1) = 8
 

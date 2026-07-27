@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 nproc_per_node=2
 
 CUDA_VISIBLE_DEVICES=0,1 \

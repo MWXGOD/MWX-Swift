@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # sh examples/custom/infer.sh
 CUDA_VISIBLE_DEVICES=0 \
 swift infer \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 swift export \
     --adapters output/vx-xxx/checkpoint-xxx \
     --push_to_hub true \

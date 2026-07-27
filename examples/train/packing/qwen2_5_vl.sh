@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 4 * 36GB
 # Efficiency: With packing: 10 minutes; Without packing: >=1 hour
 # For local datasets, it is recommended to use streaming: `--streaming true` (save memory)

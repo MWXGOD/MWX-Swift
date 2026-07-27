@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # External vLLM
 
 # Assume we have two nodes, one with 8 GPUs of 80GB each (880G) and another with 2 GPUs of 80GB each (2 80G).

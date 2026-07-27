@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # pip install math_verify # reward function
 # pip install -U trl
 # GPU memory: 80GiB

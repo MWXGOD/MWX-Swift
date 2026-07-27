@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 8 * 95GiB
 # "cuda>=12.9"
 # In this example, FP8 training does not provide any speedup.

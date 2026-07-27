@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 8 * 80GiB; 45min
 # If you're doing full-parameter training, you'll need 64 × 80 GiB of GPU memory
 

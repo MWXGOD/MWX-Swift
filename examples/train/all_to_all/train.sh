@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 70 GiB * 2
 nproc_per_node=2
 NPROC_PER_NODE=$nproc_per_node \

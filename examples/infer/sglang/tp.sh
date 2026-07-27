@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 CUDA_VISIBLE_DEVICES=0,1 \
 swift infer \
     --model Qwen/Qwen3-8B \

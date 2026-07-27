@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # You need to use flash-attn (manual installation) instead of xformers.
 NPROC_PER_NODE=2 \
 CUDA_VISIBLE_DEVICES=0,1 \

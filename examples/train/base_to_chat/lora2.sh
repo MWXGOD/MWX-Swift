@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Use `--target_modules all-linear embed_tokens lm_head`
 # Please adjust the `lm_head` according to the model.
 nproc_per_node=2

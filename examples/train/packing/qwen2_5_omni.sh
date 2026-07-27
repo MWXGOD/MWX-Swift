@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 4 * 32GB
 # A demo for four modalities that can be run directly
 # For local datasets, it is recommended to use streaming: `--streaming true` (save memory)

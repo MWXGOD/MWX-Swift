@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # This script require main branch ms-swift
 # This script is intended solely as a Tool Calling training example
 # The calculator tool implemented here can perform only basic arithmetic operations and may not be able to solve all math problems in the dataset.

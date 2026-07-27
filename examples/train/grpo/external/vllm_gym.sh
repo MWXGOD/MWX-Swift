@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # exp: https://github.com/modelscope/ms-swift/pull/4890
 
 # CUDA_VISIBLE_DEVICES=7 \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 2*70GiB
 # losses: swift/loss
 CUDA_VISIBLE_DEVICES=0,1 \

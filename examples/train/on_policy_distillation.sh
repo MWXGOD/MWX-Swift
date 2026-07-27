@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # On-Policy Distillation https://thinkingmachines.ai/blog/on-policy-distillation/
 
 # CUDA_VISIBLE_DEVICES=7 \

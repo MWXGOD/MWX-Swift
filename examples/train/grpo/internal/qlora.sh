@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 SYSTEM_PROMPT="You are a helpful math assistant. Solve the problem step by step. Show your reasoning in <think> </think> tags, then give the final numerical answer after ####.
 For example:
 <think> ... reasoning ... </think>

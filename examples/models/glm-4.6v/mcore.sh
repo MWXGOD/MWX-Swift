@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 4 * 66GiB, 5s/it
 # Fine-tuning GLM-4.6V requires Transformers 5.0, or you can switch the model to 'ZhipuAI/GLM-4.5V'.
 PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True' \

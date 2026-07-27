@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 nproc_per_node=1 \
 CUDA_VISIBLE_DEVICES=0 \
 MASTER_PORT=29501 \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 4 * 22GiB
 # vit/merger lr 1e-5; llm lora lr 1e-4
 # Note: not support resume_from_checkpoint (only support resume_only_model)

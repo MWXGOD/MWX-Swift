@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 2*10GiB
 # losses: swift/loss
 # data format: docs/source_en/BestPractices/Embedding.md

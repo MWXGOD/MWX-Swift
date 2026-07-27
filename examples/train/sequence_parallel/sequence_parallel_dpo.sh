@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Env: 4 * A100
 # GPU Memory: 4 * 25GiB, Training Speed 14s/it
 NPROC_PER_NODE=4 \

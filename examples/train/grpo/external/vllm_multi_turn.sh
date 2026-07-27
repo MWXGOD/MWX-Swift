@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Exp: https://github.com/modelscope/ms-swift/pull/5307#issuecomment-3219803922
 # Before running this script, please run the following `swift rollout` script first
 # This script is a example for multi-turn training with dynamic num of rollout outputs

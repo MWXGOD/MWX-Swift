@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Internal vLLM
 
 # pip install math_verify # reward function

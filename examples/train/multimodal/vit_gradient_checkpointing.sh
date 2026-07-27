@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # gc true, vgc true: 48GiB, 2.45s/it
 # gc true, vgc false: 62GiB 2.32s/it
 # gc false, vgc true: 56GiB 2.16s/it

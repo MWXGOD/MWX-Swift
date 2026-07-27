@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Atlas A2 * 2 nodes * 8 cards per node
 
 ASCEND_RT_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 \

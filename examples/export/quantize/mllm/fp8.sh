@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # use transformers==5.2.0
 CUDA_VISIBLE_DEVICES=0 \
 swift export \

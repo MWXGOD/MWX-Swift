@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # lora_llm_full_vit: 23GiB
 # lora: 21.6GiB
 NPROC_PER_NODE=4 \

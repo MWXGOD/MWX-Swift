@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 swift export \
     --model Qwen/Qwen2.5-1.5B-Instruct \
     --to_ollama true \

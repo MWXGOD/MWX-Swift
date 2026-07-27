@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Here is the command-line style training code.
 # 22GB
 CUDA_VISIBLE_DEVICES=0 \

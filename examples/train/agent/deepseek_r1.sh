@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 CUDA_VISIBLE_DEVICES=0 \
 swift sft \
     --model deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B \

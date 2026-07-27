@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 4 * 50GiB
 pip install transformers math_verify trl -U
 
@@ -7,6 +8,7 @@ ENABLE_AUDIO_OUTPUT=1 \
 CUDA_VISIBLE_DEVICES=0,1,2,3 \
 swift rlhf \
     --rlhf_type grpo \
+    --vllm_mm_processor_cache_gb 0 \
     --model Qwen/Qwen2.5-Omni-7B \
     --reward_funcs external_r1v_acc format \
     --reward_weights 1 0.5 \

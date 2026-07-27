@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # You need to have a deployed model or api service first
 swift eval \
     --model '<model_name>' \

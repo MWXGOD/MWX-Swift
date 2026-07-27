@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 if [ "$MODELSCOPE_SDK_DEBUG" == "True" ]; then
     # pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
     pip install -r requirements/tests.txt -i https://mirrors.aliyun.com/pypi/simple/

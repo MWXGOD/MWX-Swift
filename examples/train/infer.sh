@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # If it's full parameter training, use `--model xxx` instead of `--adapters xxx`.
 # If you are using the validation set for inference, add the parameter `--load_data_args true`.
 CUDA_VISIBLE_DEVICES=0 \

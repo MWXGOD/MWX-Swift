@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # It's recommended to use server mode for multi-turn training
 # Colocate multi-turn does not support rollouts with dynamic rollout outputs
 

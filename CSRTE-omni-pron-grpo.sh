@@ -1,14 +1,16 @@
 #!/bin/bash
+export OMP_NUM_THREADS=1
 set -Eeuo pipefail
 
 export CUDA_VISIBLE_DEVICES=0
 export PYTHONUNBUFFERED=1
+export SWIFT_RESOURCE_TRIM_DEBUG=1
 
 # ===== 路径配置 =====
-# ADAPTER_PATH="/home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/v7-20260504-012044/checkpoint-376"
-ADAPTER_PATH="/home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2.5-Omni-3B/v4-20260602-134919/checkpoint-4690"
+# ADAPTER_PATH="/root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/v7-20260504-012044/checkpoint-376"
+ADAPTER_PATH="/root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2.5-Omni-3B/v4-20260602-134919/checkpoint-4690"
 
-BASE_OUTPUT_DIR="/home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2.5-Omni-3B-grpo/ablations/"
+BASE_OUTPUT_DIR="/root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2.5-Omni-3B-grpo/ablations/"
 RUN_NAME="A_$(date +%Y%m%d_%H%M%S)"
 RUN_DIR="${BASE_OUTPUT_DIR}/${RUN_NAME}"
 
@@ -30,17 +32,17 @@ echo "=================================================="
 set +e
 python -m swift.cli.rlhf \
   --rlhf_type grpo \
-  --model /home/muwenxuan/model/Qwen2.5-Omni-3B \
+  --model /root/autodl-tmp/model/Qwen2.5-Omni-3B \
   --adapters "${ADAPTER_PATH}" \
   --output_dir "${RUN_DIR}" \
-  --external_plugins /home/muwenxuan/MWX-Swift/grpo_plugins/speechre_reward_simple_4_pron.py \
-    --dataset "/home/muwenxuan/data/SRTE_data/CSRTE/no_relations/train_grpo.jsonl" \
-    --val_dataset "/home/muwenxuan/data/SRTE_data/CSRTE/no_relations/dev_grpo.jsonl" \
+  --external_plugins /root/autodl-tmp/MWX-Swift/grpo_plugins/speechre_reward_simple_4_pron.py \
+    --dataset "/root/autodl-fs/data/SRTE_data/CSRTE/no_relations/train_grpo.jsonl" \
+    --val_dataset "/root/autodl-fs/data/SRTE_data/CSRTE/no_relations/dev_grpo.jsonl" \
   --reward_funcs speechre_simple_pron_reward \
   --tuner_type lora \
   --torch_dtype bfloat16 \
   --num_train_epochs 5 \
-  --per_device_train_batch_size 4 \
+  --per_device_train_batch_size 8 \
   --per_device_eval_batch_size 8 \
   --num_generations 4 \
   --num_generations_eval 1 \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Currently, 'lora_llm' must set `--merge_lora true` and `--no_save_optim true`
 
 PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True' \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 35GiB
 # pip install bitsandbytes==0.40.0
 CUDA_VISIBLE_DEVICES=0 \

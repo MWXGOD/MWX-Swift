@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # with padding_free: 4 * 53GiB, 3.55s/it
 # without padding_free: 4 * 62GiB 4.41s/it
 PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True' \

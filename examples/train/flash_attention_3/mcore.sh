@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # test_env: 4 * H20
 # fa2: 4 * 49GiB; 17.2s/it
 # fa3: 4 * 49GiB; 15.2s/it

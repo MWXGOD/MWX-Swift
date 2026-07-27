@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 2 * 60GiB
 # mcore shell: https://github.com/modelscope/ms-swift/blob/main/examples/megatron/multimodal/omni/moe.sh
 NPROC_PER_NODE=2 \

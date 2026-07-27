@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # ms-swift>=3.12
 swift export \
     --model Qwen/Qwen3-Reranker-4B \

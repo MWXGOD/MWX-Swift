@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # test_env: pip install "sglang[all]==0.4.6.*" -U
 CUDA_VISIBLE_DEVICES=0 \
 swift infer \

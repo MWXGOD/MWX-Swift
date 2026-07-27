@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 2 * 48GiB
 # mcore shell: https://github.com/modelscope/ms-swift/blob/main/examples/megatron/multimodal/omni/moe.sh
 IMAGE_MAX_TOKEN_NUM=1024 \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 24GiB
 # It is recommended to use padding_free. For more details, please refer to:
 # https://github.com/modelscope/ms-swift/blob/main/examples/train/padding_free/dpo.sh

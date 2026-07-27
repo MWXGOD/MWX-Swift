@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 
 export teacher_model='OpenGVLab/InternVL3-8B'
 

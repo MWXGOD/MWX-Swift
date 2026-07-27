@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # torch_dist -> safetensors
 # If you need to perform merge-lora and test precision alignment after merge-lora,
 # simply set `--merge_lora true`

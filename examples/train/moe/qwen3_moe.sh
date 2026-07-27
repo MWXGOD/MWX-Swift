@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # If you don't want to train the router, set:
 # `--target_modules q_proj k_proj v_proj o_proj gate_proj up_proj down_proj`
 

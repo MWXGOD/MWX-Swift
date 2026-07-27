@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 CUDA_VISIBLE_DEVICES=0 swift deploy \
     --host 0.0.0.0 \
     --port 8000 \

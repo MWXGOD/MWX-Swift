@@ -1,4 +1,5 @@
 #!/bin/bash
+export OMP_NUM_THREADS=1
 set -Eeuo pipefail
 
 export CUDA_VISIBLE_DEVICES=0
@@ -7,10 +8,10 @@ export VLLM_MM_INPUT_CACHE_GIB=4
 
 
 # ===== 路径配置 =====
-# ADAPTER_PATH="/home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/v7-20260504-012044/checkpoint-376"
-ADAPTER_PATH="/home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/A-CSRTE-CoT-ALL/checkpoint-4690"
+# ADAPTER_PATH="/root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/v7-20260504-012044/checkpoint-376"
+ADAPTER_PATH="/root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2-Audio-7B/v0-20260723-231352/checkpoint-3000"
 
-BASE_OUTPUT_DIR="/home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2-Audio-7B-grpo/CoT/"
+BASE_OUTPUT_DIR="/root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2-Audio-7B-grpo/CoT/"
 RUN_NAME="A_$(date +%Y%m%d_%H%M%S)"
 RUN_DIR="${BASE_OUTPUT_DIR}/${RUN_NAME}"
 
@@ -32,12 +33,12 @@ echo "=================================================="
 set +e
 swift rlhf \
   --rlhf_type grpo \
-  --model /home/muwenxuan/model/Qwen2-Audio-7B \
+  --model /root/autodl-tmp/model/Qwen2-Audio-7B \
   --adapters "${ADAPTER_PATH}" \
   --output_dir "${RUN_DIR}" \
-  --external_plugins /home/muwenxuan/MWX-Swift/grpo_plugins/speechre_reward_simple.py \
-  --dataset /home/muwenxuan/data/SRTE_data/CSRTE/no_relations/train_grpo.jsonl \
-  --val_dataset /home/muwenxuan/data/SRTE_data/CSRTE/no_relations/dev_grpo.jsonl \
+  --external_plugins /root/autodl-tmp/MWX-Swift/grpo_plugins/speechre_reward_simple.py \
+  --dataset /root/autodl-fs/data/SRTE_data/CSRTE/no_relations/train_grpo.jsonl \
+  --val_dataset /root/autodl-fs/data/SRTE_data/CSRTE/no_relations/dev_grpo.jsonl \
   --reward_funcs speechre_simple_reward \
   --tuner_type lora \
   --torch_dtype bfloat16 \
@@ -63,6 +64,7 @@ swift rlhf \
   --vllm_mode colocate \
   --vllm_gpu_memory_utilization 0.5 \
   --vllm_max_model_len 2304 \
+  --vllm_mm_processor_cache_gb 0 \
   --sleep_level 0 \
   --add_version false \
   --log_completions true

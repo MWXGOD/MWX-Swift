@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 2 * 75GiB; 7s/it
 # Supports mixed modalities
 PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True' \

@@ -1047,7 +1047,14 @@ class Template(ProcessorMixin):
 
                 else:
                     sample_rate = self.processor.feature_extractor.sampling_rate
-                    wav, _ = librosa.load(audio_path_list[audio_ptr], sr=sample_rate, mono=True)
+                    audio_input = audio_path_list[audio_ptr]
+                    if (isinstance(audio_input, tuple) and len(audio_input) == 2
+                            and isinstance(audio_input[1], (int, float))):
+                        wav, source_sample_rate = audio_input
+                        if source_sample_rate != sample_rate:
+                            wav = librosa.resample(wav, orig_sr=source_sample_rate, target_sr=sample_rate)
+                    else:
+                        wav, _ = librosa.load(audio_input, sr=sample_rate, mono=True)
                     encoded = self.processor(
                         text=context,
                         audio=wav,

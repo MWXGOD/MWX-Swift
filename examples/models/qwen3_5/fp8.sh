@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 2 * 50GiB
 # `--model` can directly accept a model with FP8 weights,
 # and the FP8 weight model will be saved directly upon training completion.

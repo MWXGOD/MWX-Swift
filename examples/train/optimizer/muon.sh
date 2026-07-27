@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 17GB
 # ref: https://github.com/MoonshotAI/Moonlight/blob/master/examples/toy_train.py
 # `moonshotai/Moonlight-16B-A3B-Instruct` does not support training; here we use `Qwen/Qwen2.5-7B-Instruct` as an example.

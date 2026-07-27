@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 2 * 21GiB
 PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True' \
 IMAGE_MAX_TOKEN_NUM=1024 \

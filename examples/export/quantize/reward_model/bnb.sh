@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # bnb quantize
 CUDA_VISIBLE_DEVICES=0 swift export \
     --model Shanghai_AI_Laboratory/internlm2-1_8b-reward \

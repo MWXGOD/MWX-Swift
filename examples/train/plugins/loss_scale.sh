@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # loss_scale all to train all tokens
 # use loss_type loss_scale
 # This is just an example

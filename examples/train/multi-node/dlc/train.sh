@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # For more information, visit: https://www.aliyun.com/activity/bigdata/pai-dlc
 # https://help.aliyun.com/zh/pai/user-guide/general-environment-variables
 NNODES=$WORLD_SIZE \

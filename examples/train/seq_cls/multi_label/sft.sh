@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Custom dataset format reference: https://swift.readthedocs.io/en/latest/Customization/Custom-dataset.html
 CUDA_VISIBLE_DEVICES=0 \
 swift sft \

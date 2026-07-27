@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 16 * 64GiB Ascend A3
 # Modified from https://github.com/modelscope/ms-swift/blob/main/examples/megatron/multimodal/omni/moe.sh
 PYTORCH_NPU_ALLOC_CONF='expandable_segments:True' \

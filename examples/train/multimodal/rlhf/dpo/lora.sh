@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # 4 * 50GiB
 # You can refer to `https://github.com/QwenLM/Qwen2.5-VL` for the meaning of the `MAX_PIXELS` parameter.
 # --rlhf_type cpo/orpo/simpo/rm are also supported

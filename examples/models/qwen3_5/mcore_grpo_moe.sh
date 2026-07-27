@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # Qwen3.5-35B-A3B (MoE) Megatron GRPO LoRA Training Example
 
 SYSTEM_PROMPT="""You are a helpful math assistant. Solve the problem step by step and put your final answer within \\boxed{}."""
@@ -29,6 +30,7 @@ megatron rlhf \
     --vllm_gpu_memory_utilization 0.5 \
     --vllm_tensor_parallel_size 2 \
     --vllm_max_model_len 9192 \
+    --vllm_mm_processor_cache_gb 0 \
     --max_length 1000 \
     --max_completion_length 8192 \
     --tuner_type lora \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # hardware: Atlas 900 A2
 export TASK_QUEUE_ENABLE=2
 export CPU_AFFINITY_CONF=2

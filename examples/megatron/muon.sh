@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # muon: 2 * 65GiB, 4m 14s
 # adam(w): 2 * 78GiB, 1m 19s
 # mcore>=0.16

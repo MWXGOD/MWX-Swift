@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # transformers: https://github.com/modelscope/ms-swift/blob/main/examples/train/moe/llama4.sh
 # 4 * 80GiB
 PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True' \

@@ -1,3 +1,4 @@
+export OMP_NUM_THREADS=1
 # please use python=3.10/3.11, cuda12.*
 # sh requirements/install_all.sh
 # pip install sglang -U
