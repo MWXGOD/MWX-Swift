@@ -6,7 +6,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-OUT_DIR = Path("/root/autodl-tmp/MWX-Swift/data_distribution_stats")
+OUT_DIR = Path("/home/muwenxuan/MWX-Swift/data_distribution_stats")
 SUMMARY_CSV = OUT_DIR / "split_summary.csv"
 DIST_CSV = OUT_DIR / "count_distributions.csv"
 DATASETS = ["CoNLL04", "CSRTE", "ESRTE", "ReTACRED"]

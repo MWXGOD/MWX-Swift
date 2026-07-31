@@ -128,7 +128,7 @@ def main() -> None:
     parser.add_argument(
         "--model",
         type=str,
-        default="/root/autodl-tmp/model/Qwen2-Audio-7B",
+        default="/home/muwenxuan/model/Qwen2-Audio-7B",
     )
     parser.add_argument(
         "--adapters",
@@ -138,7 +138,7 @@ def main() -> None:
     parser.add_argument(
         "--dataset",
         type=str,
-        default="/root/autodl-fs/data/SRTE_data/CoNLL04/train_grpo.jsonl",
+        default="/home/muwenxuan/data/SRTE/CoNLL04/train_grpo.jsonl",
     )
     parser.add_argument("--limit", type=int, default=4)
     parser.add_argument("--max_tokens", type=int, default=128)

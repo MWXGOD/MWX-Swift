@@ -12,8 +12,8 @@ from scripts.re_eval_conll04_ipa_f1 import _entity_to_ipa, _parse_triples  # noq
 
 
 FILES = {
-    "SFT": Path("/root/autodl-tmp/MWX-Swift/eval_results/CoNLL04/sft/CoNLL04_sft_test_20260430-211817.jsonl"),
-    "GRPO": Path("/root/autodl-tmp/MWX-Swift/eval_results/CoNLL04/grpo/CoNLL04_grpo_test_20260430-212501.jsonl"),
+    "SFT": Path("/home/muwenxuan/MWX-Swift/eval_results/CoNLL04/sft/CoNLL04_sft_test_20260430-211817.jsonl"),
+    "GRPO": Path("/home/muwenxuan/MWX-Swift/eval_results/CoNLL04/grpo/CoNLL04_grpo_test_20260430-212501.jsonl"),
 }
 
 

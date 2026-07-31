@@ -6,13 +6,13 @@ export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 export PYTHONUNBUFFERED=1
 
 python -m swift.cli.sft \
-  --model /root/autodl-tmp/model/Qwen2-Audio-7B \
-  --output_dir /root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2-Audio-7B \
-  --dataset "/root/autodl-fs/data/SRTE_data/CSRTE/no_relations/train_sft.jsonl" \
-  --val_dataset "/root/autodl-fs/data/SRTE_data/CSRTE/no_relations/dev_sft.jsonl" \
+  --model /home/muwenxuan/model/Qwen2-Audio-7B \
+  --output_dir /home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2-Audio-7B \
+  --dataset "/home/muwenxuan/data/SRTE/CSRTE/no_relations/train_sft.jsonl" \
+  --val_dataset "/home/muwenxuan/data/SRTE/CSRTE/no_relations/dev_sft.jsonl" \
   --tuner_type lora \
   --torch_dtype bfloat16 \
-  --num_train_epochs 10 \
+  --num_train_epochs 2 \
   --per_device_train_batch_size 2 \
   --per_device_eval_batch_size 4 \
   --learning_rate 2e-4 \

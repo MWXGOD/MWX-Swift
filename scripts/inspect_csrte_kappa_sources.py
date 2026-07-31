@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 
-ROOTS = [Path("/root/autodl-tmp/MWX-Swift"), Path("/root/autodl-fs/data")]
+ROOTS = [Path("/home/muwenxuan/MWX-Swift"), Path("/root/autodl-fs/data")]
 CANDIDATE_RE = re.compile(
     r"(annot|annotation|label.?studio|agreement|kappa|raw|review|reviewer|completed_by|result)",
     re.I,
@@ -61,17 +61,17 @@ def main():
 
     print("--- CSRTE json structures ---")
     for path in [
-        Path("/root/autodl-fs/data/SRTE_data/CSRTE/train.json"),
-        Path("/root/autodl-fs/data/SRTE_data/CSRTE/dev.json"),
-        Path("/root/autodl-fs/data/SRTE_data/CSRTE/test.json"),
-        Path("/root/autodl-fs/data/SRTE_data/CSRTE/train_.json"),
-        Path("/root/autodl-fs/data/SRTE_data/CSRTE/dev_.json"),
-        Path("/root/autodl-fs/data/SRTE_data/CSRTE/test_.json"),
+        Path("/home/muwenxuan/data/SRTE/CSRTE/train.json"),
+        Path("/home/muwenxuan/data/SRTE/CSRTE/dev.json"),
+        Path("/home/muwenxuan/data/SRTE/CSRTE/test.json"),
+        Path("/home/muwenxuan/data/SRTE/CSRTE/train_.json"),
+        Path("/home/muwenxuan/data/SRTE/CSRTE/dev_.json"),
+        Path("/home/muwenxuan/data/SRTE/CSRTE/test_.json"),
     ]:
         preview_json(path)
 
     print("--- key scan in CSRTE json/jsonl ---")
-    for path in Path("/root/autodl-fs/data/SRTE_data/CSRTE").rglob("*"):
+    for path in Path("/home/muwenxuan/data/SRTE/CSRTE").rglob("*"):
         if not path.is_file() or path.suffix.lower() not in (".json", ".jsonl"):
             continue
         try:

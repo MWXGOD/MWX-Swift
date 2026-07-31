@@ -1,9 +1,9 @@
 export OMP_NUM_THREADS=1
 CUDA_VISIBLE_DEVICES=1 python -m swift.cli.sft \
-    --model /root/autodl-tmp/model/Qwen2-Audio-7B-Instruct \
+    --model /home/muwenxuan/model/Qwen2-Audio-7B-Instruct \
     --output_dir /root/autodl-tmp/ms-swift/output/CoNLL04/Qwen2-Audio-7B-Instruct \
-    --dataset "/root/autodl-fs/data/SRTE_data/CoNLL04/train_with_relations.jsonl" \
-    --val_dataset "/root/autodl-fs/data/SRTE_data/CoNLL04/dev_with_relations.jsonl" \
+    --dataset "/home/muwenxuan/data/SRTE/CoNLL04/train_with_relations.jsonl" \
+    --val_dataset "/home/muwenxuan/data/SRTE/CoNLL04/dev_with_relations.jsonl" \
     --tuner_type lora \
     --torch_dtype bfloat16 \
     --num_train_epochs 10 \

@@ -6,9 +6,9 @@ export CUDA_VISIBLE_DEVICES=0
 export PYTHONUNBUFFERED=1
 
 # ===== 路径配置 =====
-ADAPTER_PATH="/root/autodl-tmp/MWX-Swift/output/ESRTE/Qwen2-Audio-7B/v6-20260504-012047/checkpoint-364"
+ADAPTER_PATH="/home/muwenxuan/MWX-Swift/output/ESRTE/Qwen2-Audio-7B/v6-20260504-012047/checkpoint-364"
 
-BASE_OUTPUT_DIR="/root/autodl-tmp/MWX-Swift/output/ESRTE/selection_v2/grpo/Qwen2-Audio-7B-grpo"
+BASE_OUTPUT_DIR="/home/muwenxuan/MWX-Swift/output/ESRTE/selection_v2/grpo/Qwen2-Audio-7B-grpo"
 RUN_NAME="A_$(date +%Y%m%d_%H%M%S)"
 RUN_DIR="${BASE_OUTPUT_DIR}/${RUN_NAME}"
 
@@ -30,12 +30,12 @@ echo "=================================================="
 set +e
 swift rlhf \
   --rlhf_type grpo \
-  --model /root/autodl-tmp/model/Qwen2-Audio-7B \
+  --model /home/muwenxuan/model/Qwen2-Audio-7B \
   --adapters "${ADAPTER_PATH}" \
   --output_dir "${RUN_DIR}" \
-  --external_plugins /root/autodl-tmp/MWX-Swift/grpo_plugins/speechre_reward_simple.py \
-  --dataset /root/autodl-fs/data/SRTE_data/ESRTE/selection_v2/grpo/grpo_80.jsonl \
-  --val_dataset /root/autodl-fs/data/SRTE_data/ESRTE/dev_grpo.jsonl \
+  --external_plugins /home/muwenxuan/MWX-Swift/grpo_plugins/speechre_reward_simple.py \
+  --dataset /home/muwenxuan/data/SRTE/ESRTE/selection_v2/grpo/grpo_80.jsonl \
+  --val_dataset /home/muwenxuan/data/SRTE/ESRTE/dev_grpo.jsonl \
   --reward_funcs speechre_simple_reward \
   --tuner_type lora \
   --torch_dtype bfloat16 \

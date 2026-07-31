@@ -1,9 +1,9 @@
 export OMP_NUM_THREADS=1
 CUDA_VISIBLE_DEVICES=1 python -m swift.cli.sft \
-    --model /root/autodl-tmp/model/Qwen2.5-Omni-3B \
-    --output_dir /root/autodl-tmp/MWX-Swift/output/CSRTE/Qwen2.5-Omni-3B \
-    --dataset "/root/autodl-fs/data/SRTE_data/CSRTE/no_relations/ablation/train_sft_pause.jsonl" \
-    --val_dataset "/root/autodl-fs/data/SRTE_data/CSRTE/no_relations/ablation/dev_sft_pause.jsonl" \
+    --model /home/muwenxuan/model/Qwen2.5-Omni-3B \
+    --output_dir /home/muwenxuan/MWX-Swift/output/CSRTE/Qwen2.5-Omni-3B \
+    --dataset "/home/muwenxuan/data/SRTE/CSRTE/no_relations/ablation/train_sft_pause.jsonl" \
+    --val_dataset "/home/muwenxuan/data/SRTE/CSRTE/no_relations/ablation/dev_sft_pause.jsonl" \
     --tuner_type lora \
     --torch_dtype bfloat16 \
     --num_train_epochs 10 \

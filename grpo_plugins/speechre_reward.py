@@ -458,13 +458,13 @@ def debug_reward_cases(dataset: str = DEFAULT_DATASET) -> List[Dict[str, Any]]:
         "CoNLL04": [
             {
                 "name": "exact_match",
-                "audio_path": "/root/autodl-fs/data/SRTE_data/CoNLL04/audio/train-28.wav",
+                "audio_path": "/home/muwenxuan/data/SRTE/CoNLL04/audio/train-28.wav",
                 "solution": "Martin Van Buren##Live_In##Kinderhook , N.Y.",
                 "completion": "Martin Van Buren##Live_In##Kinderhook , N.Y.",
             },
             {
                 "name": "wrong_relation",
-                "audio_path": "/root/autodl-fs/data/SRTE_data/CoNLL04/audio/train-28.wav",
+                "audio_path": "/home/muwenxuan/data/SRTE/CoNLL04/audio/train-28.wav",
                 "solution": "Martin Van Buren##Live_In##Kinderhook , N.Y.",
                 "completion": "Martin Van Buren##Work_For##Kinderhook , N.Y.",
             },
@@ -472,25 +472,25 @@ def debug_reward_cases(dataset: str = DEFAULT_DATASET) -> List[Dict[str, Any]]:
         "CSRTE": [
             {
                 "name": "exact_match",
-                "audio_path": "/root/autodl-fs/data/SRTE_data/CSRTE/audio/common_voice_zh-CN_18682400.wav",
+                "audio_path": "/home/muwenxuan/data/SRTE/CSRTE/audio/common_voice_zh-CN_18682400.wav",
                 "solution": "包应登##人物:共指:人物##稺升$$包应登##人物:居住于:地点##钱塘县",
                 "completion": "包应登##人物:共指:人物##稺升$$包应登##人物:居住于:地点##钱塘县",
             },
             {
                 "name": "partial_with_illegal_extra",
-                "audio_path": "/root/autodl-fs/data/SRTE_data/CSRTE/audio/common_voice_zh-CN_18682400.wav",
+                "audio_path": "/home/muwenxuan/data/SRTE/CSRTE/audio/common_voice_zh-CN_18682400.wav",
                 "solution": "包应登##人物:共指:人物##稺升$$包应登##人物:居住于:地点##钱塘县",
                 "completion": "包应登##人物:共指:人物##稺升$$包应登##人物:居住于:地点##钱塘县$$包应登##人物:不存在的关系##杭州",
             },
             {
                 "name": "malformed_format",
-                "audio_path": "/root/autodl-fs/data/SRTE_data/CSRTE/audio/common_voice_zh-CN_18682400.wav",
+                "audio_path": "/home/muwenxuan/data/SRTE/CSRTE/audio/common_voice_zh-CN_18682400.wav",
                 "solution": "包应登##人物:共指:人物##稺升",
                 "completion": "包应登#人物:共指:人物#稺升",
             },
             {
                 "name": "newline_separator",
-                "audio_path": "/root/autodl-fs/data/SRTE_data/CSRTE/audio/common_voice_zh-CN_18682400.wav",
+                "audio_path": "/home/muwenxuan/data/SRTE/CSRTE/audio/common_voice_zh-CN_18682400.wav",
                 "solution": "包应登##人物:共指:人物##稺升$$包应登##人物:居住于:地点##钱塘县",
                 "completion": "包应登##人物:共指:人物##稺升\n包应登##人物:居住于:地点##钱塘县",
             },
@@ -498,13 +498,13 @@ def debug_reward_cases(dataset: str = DEFAULT_DATASET) -> List[Dict[str, Any]]:
         "ESRTE": [
             {
                 "name": "correct_none",
-                "audio_path": "/root/autodl-fs/data/SRTE_data/ESRTE/audio/common_voice_en_22927769.wav",
+                "audio_path": "/home/muwenxuan/data/SRTE/ESRTE/audio/common_voice_en_22927769.wav",
                 "solution": "None",
                 "completion": "None",
             },
             {
                 "name": "wrong_none",
-                "audio_path": "/root/autodl-fs/data/SRTE_data/ESRTE/audio/common_voice_en_22927769.wav",
+                "audio_path": "/home/muwenxuan/data/SRTE/ESRTE/audio/common_voice_en_22927769.wav",
                 "solution": "None",
                 "completion": "Tom Waits##Person:business/work:Person##Francis Thumm",
             },

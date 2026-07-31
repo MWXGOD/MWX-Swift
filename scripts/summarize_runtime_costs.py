@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 
-ROOT = Path("/root/autodl-tmp/MWX-Swift")
+ROOT = Path("/home/muwenxuan/MWX-Swift")
 DATASETS = ("CSRTE", "ESRTE", "CoNLL04")
 
 

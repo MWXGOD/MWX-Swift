@@ -1,0 +1,17 @@
+{
+  "result_path": "/home/muwenxuan/MWX-Swift/eval_results/CSRTE/sft/CSRTE_sft_checkpoint3000_test.jsonl",
+  "label_path": "/home/muwenxuan/data/SRTE/CSRTE/test_with_relations.jsonl",
+  "num_samples": 2855,
+  "metrics": {
+    "f1": 0.3673769287288758,
+    "rte_p": 0.3608545034642032,
+    "rte_r": 0.37413947919784496,
+    "rte_f1": 0.3673769287288758,
+    "ner_p": 0.6100614076523382,
+    "ner_r": 0.5791479820627803,
+    "ner_f1": 0.5942028985507246,
+    "re_p": 0.6986501276906238,
+    "re_r": 0.7079482439926063,
+    "re_f1": 0.7032684539111274
+  }
+}

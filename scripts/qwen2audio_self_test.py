@@ -11,16 +11,16 @@ Recommended usage:
 
 1. Reuse one GRPO sample directly:
    python scripts/qwen2audio_self_test.py ^
-       --model /root/autodl-tmp/model/Qwen2-Audio-7B ^
+       --model /home/muwenxuan/model/Qwen2-Audio-7B ^
        --adapter /root/autodl-tmp/.../checkpoint-xxxx ^
-       --dataset-jsonl /root/autodl-fs/data/SRTE_data/CoNLL04/dev_grpo.jsonl ^
+       --dataset-jsonl /home/muwenxuan/data/SRTE/CoNLL04/dev_grpo.jsonl ^
        --sample-idx 0 ^
        --backend both
 
 2. Or provide a prompt/audio pair manually:
    python scripts/qwen2audio_self_test.py ^
-       --model /root/autodl-tmp/model/Qwen2-Audio-7B ^
-       --audio /root/autodl-fs/data/SRTE_data/CoNLL04/audio/dev-0.wav ^
+       --model /home/muwenxuan/model/Qwen2-Audio-7B ^
+       --audio /home/muwenxuan/data/SRTE/CoNLL04/audio/dev-0.wav ^
        --prompt "<audio>\n### Instruction:\n请从语音中抽取关系三元组。\n### Response:" ^
        --backend hf
 """

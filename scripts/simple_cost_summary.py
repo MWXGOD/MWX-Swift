@@ -6,8 +6,8 @@ from pathlib import Path
 from statistics import mean
 
 
-ROOT = Path("/root/autodl-tmp/MWX-Swift")
-DATA = Path("/root/autodl-fs/data/SRTE_data")
+ROOT = Path("/home/muwenxuan/MWX-Swift")
+DATA = Path("/home/muwenxuan/data/SRTE")
 DATASETS = ["CSRTE", "ESRTE", "CoNLL04", "ReTACRED"]
 MAX_AUDIO_SAMPLE = 200
 

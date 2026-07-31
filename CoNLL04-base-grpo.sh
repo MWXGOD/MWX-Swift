@@ -5,7 +5,7 @@ set -Eeuo pipefail
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
 export PYTHONUNBUFFERED=1
 
-SFT_OUTPUT_DIR="/root/autodl-tmp/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B"
+SFT_OUTPUT_DIR="/home/muwenxuan/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B"
 ADAPTER_PATH="${ADAPTER_PATH:-}"
 if [[ -z "${ADAPTER_PATH}" ]]; then
   ADAPTER_PATH="$(find "${SFT_OUTPUT_DIR}" -type d -name 'checkpoint-*' -printf '%T@ %p\n' 2>/dev/null \
@@ -17,7 +17,7 @@ if [[ -z "${ADAPTER_PATH}" || ! -d "${ADAPTER_PATH}" ]]; then
   exit 1
 fi
 
-BASE_OUTPUT_DIR="/root/autodl-tmp/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B-grpo/CoT"
+BASE_OUTPUT_DIR="/home/muwenxuan/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B-grpo/CoT"
 RUN_NAME="A_$(date +%Y%m%d_%H%M%S)"
 RUN_DIR="${BASE_OUTPUT_DIR}/${RUN_NAME}"
 mkdir -p "${RUN_DIR}"
@@ -36,12 +36,12 @@ echo "=================================================="
 set +e
 swift rlhf \
   --rlhf_type grpo \
-  --model /root/autodl-tmp/model/Qwen2-Audio-7B \
+  --model /home/muwenxuan/model/Qwen2-Audio-7B \
   --adapters "${ADAPTER_PATH}" \
   --output_dir "${RUN_DIR}" \
-  --external_plugins /root/autodl-tmp/MWX-Swift/grpo_plugins/speechre_reward_simple.py \
-  --dataset /root/autodl-fs/data/SRTE_data/CoNLL04/no_relations/train_grpo.jsonl \
-  --val_dataset /root/autodl-fs/data/SRTE_data/CoNLL04/no_relations/dev_grpo.jsonl \
+  --external_plugins /home/muwenxuan/MWX-Swift/grpo_plugins/speechre_reward_simple.py \
+  --dataset /home/muwenxuan/data/SRTE/CoNLL04/no_relations/train_grpo.jsonl \
+  --val_dataset /home/muwenxuan/data/SRTE/CoNLL04/no_relations/dev_grpo.jsonl \
   --reward_funcs speechre_simple_reward \
   --tuner_type lora \
   --torch_dtype bfloat16 \

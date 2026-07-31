@@ -1,0 +1,17 @@
+{
+  "result_path": "/home/muwenxuan/MWX-Swift/eval_results/CSRTE/grpo/CSRTE_grpo_A_20260730_checkpoint500_test.jsonl",
+  "label_path": "/home/muwenxuan/data/SRTE/CSRTE/test_with_relations.jsonl",
+  "num_samples": 2855,
+  "metrics": {
+    "f1": 0.36858316221765913,
+    "rte_p": 0.4302836596084698,
+    "rte_r": 0.32235857527686324,
+    "rte_f1": 0.36858316221765913,
+    "ner_p": 0.6846932321315623,
+    "ner_r": 0.4854260089686099,
+    "ner_f1": 0.5680923642088691,
+    "re_p": 0.7789017341040463,
+    "re_r": 0.5977818853974122,
+    "re_f1": 0.6764275256222548
+  }
+}

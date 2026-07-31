@@ -53,13 +53,13 @@ case "${SPLIT}" in
     ;;
 esac
 
-BASE_MODEL="${BASE_MODEL:-/root/autodl-tmp/model/Qwen2-Audio-7B}"
-DATA_ROOT="${DATA_ROOT:-/root/autodl-fs/data/SRTE_data}"
-OUTPUT_ROOT="${OUTPUT_ROOT:-/root/autodl-tmp/MWX-Swift/eval_results}"
+BASE_MODEL="${BASE_MODEL:-/home/muwenxuan/model/Qwen2-Audio-7B}"
+DATA_ROOT="${DATA_ROOT:-/home/muwenxuan/data/SRTE}"
+OUTPUT_ROOT="${OUTPUT_ROOT:-/home/muwenxuan/MWX-Swift/eval_results}"
 PYTHON_BIN="${PYTHON_BIN:-python}"
 
-CONLL04_SFT_CKPT="/root/autodl-tmp/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B/v2-20260429-225818/checkpoint-450"
-CONLL04_GRPO_CKPT="/root/autodl-tmp/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B-grpo/v10-20260430-120054/checkpoint-250"
+CONLL04_SFT_CKPT="/home/muwenxuan/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B/v2-20260429-225818/checkpoint-450"
+CONLL04_GRPO_CKPT="/home/muwenxuan/MWX-Swift/output/CoNLL04/Qwen2-Audio-7B-grpo/v10-20260430-120054/checkpoint-250"
 
 if [[ -n "${ARG_CKPT}" ]]; then
   ADAPTER_PATH="${ARG_CKPT}"
